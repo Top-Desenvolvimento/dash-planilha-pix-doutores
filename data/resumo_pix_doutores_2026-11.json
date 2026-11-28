@@ -1,20 +1,20 @@
 {
   "competencia": "2026-11",
-  "gerado_em": "2026-11-28T13:26:03.849321",
-  "quantidade_total": 667,
-  "valor_total": 93245.46,
+  "gerado_em": "2026-11-28T21:15:36.666932",
+  "quantidade_total": 684,
+  "valor_total": 95323.46,
   "valor_total_descontado": 0.0,
-  "valor_total_pendente": 93245.46,
+  "valor_total_pendente": 95323.46,
   "por_unidade": [
     {
       "unidade": "Bento",
-      "quantidade": 61,
-      "valor": 9243.99
+      "quantidade": 64,
+      "valor": 9567.99
     },
     {
       "unidade": "Caxias",
-      "quantidade": 133,
-      "valor": 18172.0
+      "quantidade": 134,
+      "valor": 18257.0
     },
     {
       "unidade": "Encantado",
@@ -23,23 +23,23 @@
     },
     {
       "unidade": "Farroupilha",
-      "quantidade": 69,
-      "valor": 9552.0
+      "quantidade": 72,
+      "valor": 9937.0
     },
     {
       "unidade": "FloresDaCunha",
-      "quantidade": 112,
-      "valor": 18533.0
+      "quantidade": 115,
+      "valor": 19018.0
     },
     {
       "unidade": "Soledade",
-      "quantidade": 170,
-      "valor": 19558.0
+      "quantidade": 175,
+      "valor": 20078.0
     },
     {
       "unidade": "Veranopolis",
-      "quantidade": 65,
-      "valor": 10170.47
+      "quantidade": 67,
+      "valor": 10449.47
     }
   ],
   "por_doutor": [
@@ -60,7 +60,7 @@
     },
     {
       "doutor": "Dionathan Pohlmann",
-      "quantidade": 46,
+      "quantidade": 47,
       "valor_descontado": 0.0
     },
     {
@@ -90,12 +90,12 @@
     },
     {
       "doutor": "Gabriel Coan",
-      "quantidade": 7,
+      "quantidade": 10,
       "valor_descontado": 0.0
     },
     {
       "doutor": "Gabrielle Marchezann",
-      "quantidade": 22,
+      "quantidade": 23,
       "valor_descontado": 0.0
     },
     {
@@ -140,7 +140,7 @@
     },
     {
       "doutor": "Leticia Canabarro",
-      "quantidade": 54,
+      "quantidade": 58,
       "valor_descontado": 0.0
     },
     {
@@ -200,7 +200,7 @@
     },
     {
       "doutor": "Raul Oliveira",
-      "quantidade": 13,
+      "quantidade": 14,
       "valor_descontado": 0.0
     },
     {
@@ -220,7 +220,7 @@
     },
     {
       "doutor": "Tamara Macanan",
-      "quantidade": 39,
+      "quantidade": 41,
       "valor_descontado": 0.0
     },
     {
@@ -230,7 +230,7 @@
     },
     {
       "doutor": "Thalia Vezzosi",
-      "quantidade": 14,
+      "quantidade": 17,
       "valor_descontado": 0.0
     },
     {
@@ -255,7 +255,7 @@
     },
     {
       "doutor": "William Luiz de Oliveira",
-      "quantidade": 1,
+      "quantidade": 3,
       "valor_descontado": 0.0
     }
   ]
