@@ -1,30 +1,30 @@
 {
   "competencia": "2026-11",
-  "gerado_em": "2026-11-30T16:22:19.816791",
-  "quantidade_total": 694,
-  "valor_total": 96471.46,
+  "gerado_em": "2026-11-30T23:03:43.708524",
+  "quantidade_total": 728,
+  "valor_total": 100999.91,
   "valor_total_descontado": 0.0,
-  "valor_total_pendente": 96471.46,
+  "valor_total_pendente": 100999.91,
   "por_unidade": [
     {
       "unidade": "Bento",
-      "quantidade": 64,
-      "valor": 9567.99
+      "quantidade": 66,
+      "valor": 9835.99
     },
     {
       "unidade": "Caxias",
-      "quantidade": 134,
-      "valor": 18257.0
+      "quantidade": 141,
+      "valor": 19069.0
     },
     {
       "unidade": "Encantado",
-      "quantidade": 57,
-      "valor": 8016.0
+      "quantidade": 59,
+      "valor": 8250.0
     },
     {
       "unidade": "Farroupilha",
-      "quantidade": 72,
-      "valor": 9937.0
+      "quantidade": 75,
+      "valor": 10604.45
     },
     {
       "unidade": "FloresDaCunha",
@@ -33,19 +33,19 @@
     },
     {
       "unidade": "Soledade",
-      "quantidade": 184,
-      "valor": 21121.0
+      "quantidade": 198,
+      "valor": 22921.0
     },
     {
       "unidade": "Veranopolis",
-      "quantidade": 68,
-      "valor": 10554.47
+      "quantidade": 74,
+      "valor": 11301.47
     }
   ],
   "por_doutor": [
     {
       "doutor": "Adriele da Silva",
-      "quantidade": 3,
+      "quantidade": 4,
       "valor_descontado": 0.0
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "doutor": "Everlize Cipriani",
-      "quantidade": 18,
+      "quantidade": 26,
       "valor_descontado": 0.0
     },
     {
@@ -90,12 +90,12 @@
     },
     {
       "doutor": "Gabriel Coan",
-      "quantidade": 10,
+      "quantidade": 12,
       "valor_descontado": 0.0
     },
     {
       "doutor": "Gabrielle Marchezann",
-      "quantidade": 25,
+      "quantidade": 27,
       "valor_descontado": 0.0
     },
     {
@@ -130,7 +130,7 @@
     },
     {
       "doutor": "Jéssica Bertozzo",
-      "quantidade": 5,
+      "quantidade": 6,
       "valor_descontado": 0.0
     },
     {
@@ -140,7 +140,7 @@
     },
     {
       "doutor": "Leticia Canabarro",
-      "quantidade": 61,
+      "quantidade": 62,
       "valor_descontado": 0.0
     },
     {
@@ -164,8 +164,13 @@
       "valor_descontado": 0.0
     },
     {
+      "doutor": "MEI",
+      "quantidade": 1,
+      "valor_descontado": 0.0
+    },
+    {
       "doutor": "Micael Carenhato",
-      "quantidade": 13,
+      "quantidade": 14,
       "valor_descontado": 0.0
     },
     {
@@ -175,7 +180,7 @@
     },
     {
       "doutor": "Murilo Debortoli",
-      "quantidade": 10,
+      "quantidade": 11,
       "valor_descontado": 0.0
     },
     {
@@ -190,7 +195,7 @@
     },
     {
       "doutor": "Norberto Filipe",
-      "quantidade": 3,
+      "quantidade": 11,
       "valor_descontado": 0.0
     },
     {
@@ -215,7 +220,7 @@
     },
     {
       "doutor": "Tainá Bueno",
-      "quantidade": 5,
+      "quantidade": 6,
       "valor_descontado": 0.0
     },
     {
@@ -225,7 +230,7 @@
     },
     {
       "doutor": "Thalia Tessaro",
-      "quantidade": 22,
+      "quantidade": 23,
       "valor_descontado": 0.0
     },
     {
@@ -240,7 +245,7 @@
     },
     {
       "doutor": "TOP",
-      "quantidade": 3,
+      "quantidade": 5,
       "valor_descontado": 0.0
     },
     {
@@ -255,7 +260,7 @@
     },
     {
       "doutor": "William Luiz de Oliveira",
-      "quantidade": 4,
+      "quantidade": 8,
       "valor_descontado": 0.0
     }
   ]
