@@ -2,8 +2,19 @@ name: Atualizar dashboard PIX Doutores
 
 on:
   workflow_dispatch:
+    inputs:
+      ignorar_ferias:
+        description: "Rodar mesmo durante as férias?"
+        type: boolean
+        default: false
   schedule:
     - cron: "*/5 * * * *"
+
+# FÉRIAS: o robô não roda entre estas datas (inclusive), horário de Brasília.
+# Para mudar o período, troque só as duas datas abaixo (formato AAAA-MM-DD).
+env:
+  FERIAS_INICIO: "2026-12-24"
+  FERIAS_FIM: "2027-01-04"
 
 permissions:
   contents: write
@@ -13,7 +24,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verificar-ferias:
+    runs-on: ubuntu-latest
+    outputs:
+      pausado: ${{ steps.f.outputs.pausado }}
+    steps:
+      - name: Conferir período de férias
+        id: f
+        run: |
+          HOJE=$(TZ=America/Sao_Paulo date +%F)
+          IGNORAR="${{ inputs.ignorar_ferias }}"
+          if [ "$IGNORAR" != "true" ] && [[ ! "$HOJE" < "$FERIAS_INICIO" ]] && [[ ! "$HOJE" > "$FERIAS_FIM" ]]; then
+            echo "Hoje é $HOJE: robô em férias ($FERIAS_INICIO a $FERIAS_FIM). Nada a fazer."
+            echo "pausado=true" >> $GITHUB_OUTPUT
+          else
+            echo "Hoje é $HOJE: robô em funcionamento."
+            echo "pausado=false" >> $GITHUB_OUTPUT
+          fi
+
   atualizar-dashboard:
+    needs: verificar-ferias
+    if: needs.verificar-ferias.outputs.pausado != 'true'
     runs-on: ubuntu-latest
 
     steps:
