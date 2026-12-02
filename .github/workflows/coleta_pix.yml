@@ -82,6 +82,9 @@ jobs:
           git clean -fd
 
       - name: Executar coleta dos dados
+        env:
+          CLINICA_USUARIO: ${{ secrets.CLINICA_USUARIO }}
+          CLINICA_SENHA: ${{ secrets.CLINICA_SENHA }}
         run: |
           python coletor_pix.py
 
