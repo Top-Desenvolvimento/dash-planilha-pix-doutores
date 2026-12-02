@@ -2426,12 +2426,69 @@
   },
   "2026-12": {
     "competencia": "2026-12",
-    "gerado_em": "2026-12-02T17:44:16.330941",
-    "quantidade_total": 0,
-    "valor_total": 0,
-    "valor_total_descontado": 0,
-    "valor_total_pendente": 0,
-    "por_unidade": [],
-    "por_doutor": []
+    "gerado_em": "2026-12-02T18:55:51.937968",
+    "quantidade_total": 33,
+    "valor_total": 5850.55,
+    "valor_total_descontado": 3499.0,
+    "valor_total_pendente": 2351.55,
+    "por_unidade": [
+      {
+        "unidade": "Caxias",
+        "quantidade": 11,
+        "valor": 1464.0
+      },
+      {
+        "unidade": "Encantado",
+        "quantidade": 2,
+        "valor": 1831.0
+      },
+      {
+        "unidade": "Farroupilha",
+        "quantidade": 2,
+        "valor": 204.0
+      },
+      {
+        "unidade": "Soledade",
+        "quantidade": 17,
+        "valor": 2038.0
+      },
+      {
+        "unidade": "Veranopolis",
+        "quantidade": 1,
+        "valor": 313.55
+      }
+    ],
+    "por_doutor": [
+      {
+        "doutor": "Everlize Cipriani",
+        "quantidade": 2,
+        "valor_descontado": 204.0
+      },
+      {
+        "doutor": "Franciele Pedrotti",
+        "quantidade": 11,
+        "valor_descontado": 1464.0
+      },
+      {
+        "doutor": "Gabrielle Marchezann",
+        "quantidade": 8,
+        "valor_descontado": 0.0
+      },
+      {
+        "doutor": "Jéssica Bertozzo",
+        "quantidade": 1,
+        "valor_descontado": 0.0
+      },
+      {
+        "doutor": "Luisa Moraes Lucas",
+        "quantidade": 9,
+        "valor_descontado": 0.0
+      },
+      {
+        "doutor": "Thiany Cristofoli",
+        "quantidade": 2,
+        "valor_descontado": 1831.0
+      }
+    ]
   }
 }
