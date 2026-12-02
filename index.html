@@ -4,10 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PIX Doutores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script>
+    // Tema claro/escuro: lembra a escolha neste navegador; na primeira vez segue o tema do computador.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("pix-tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      document.documentElement.setAttribute("data-tema", t);
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div id="authScreen" class="auth-screen">
+    <button type="button" class="btn btn-secondary tema-btn js-tema auth-tema">Tema</button>
     <div class="auth-card">
       <h1>Entrar</h1>
       <p class="auth-subtitle">Use seu e-mail autorizado. No primeiro acesso, clique em "Criar acesso".</p>
@@ -32,239 +44,17 @@
         <div class="brand-icon">T</div>
         <div class="brand-text">
           <h1>PIX Doutores</h1>
-          <p>Top Estetica Bucal</p>
+          <p>Top Estética Bucal</p>
         </div>
       </div>
       <section class="sidebar-card">
-        <h2>Navegacao</h2>
+        <h2>Navegação</h2>
         <div class="sidebar-actions">
-          <button id="btnTabDashboard" class="btn btn-primary">Inicio</button>
+          <button id="btnTabDashboard" class="btn btn-primary">Início</button>
           <button id="btnTabAdmin" class="btn btn-secondary hidden">ADM</button>
           <button id="btnAtualizarDados" class="btn btn-secondary">🔄 Atualizar agora</button>
           <div id="badgeAtualizado" style="font-size:12px;color:#9fb3cc;text-align:center;margin-top:-4px;">Última atualização: -</div>
+          <button type="button" class="btn btn-secondary tema-btn js-tema">Tema</button>
           <button id="btnLogout" class="btn btn-secondary">Sair</button>
         </div>
       </section>
-      <section id="filtrosSidebar" class="sidebar-card">
-        <h2>Filtros</h2>
-        <label for="filtroMes">Mes</label>
-        <select id="filtroMes"></select>
-        <label for="filtroCidade">Cidade</label>
-        <select id="filtroCidade"><option value="">Todas</option></select>
-        <label for="filtroDoutor">Doutor</label>
-        <select id="filtroDoutor"><option value="">Todos</option></select>
-        <div class="sidebar-actions">
-          <button id="btnLimpar" class="btn btn-secondary">Limpar filtros</button>
-          <button id="btnExportar" class="btn btn-primary">Exportar CSV</button>
-        </div>
-      </section>
-    </aside>
-
-    <main class="main">
-      <!-- DASHBOARD -->
-      <section id="dashboardView">
-        <header class="hero">
-          <div>
-            <h2 id="tituloDashboard">PIX Doutores</h2>
-            <p id="subtituloDashboard">Lista mensal de PIX Doutores com alertas de limite</p>
-          </div>
-          <div class="hero-badges">
-            <span class="badge" id="badgeCompetencia">Competencia</span>
-            <span class="badge badge-muted" id="badgeArquivo">Arquivo</span>
-            <span class="badge badge-muted" id="badgeUsuario">Usuario</span>
-          </div>
-        </header>
-
-        <!-- Cards de resumo rapido -->
-        <section class="panel" id="secaoResumoRapido">
-          <div class="panel-head">
-            <h3>Resumo rapido</h3>
-            <p>Visao resumida do mes filtrado</p>
-          </div>
-          <div class="stats-grid" id="cardsResumo"></div>
-        </section>
-
-        <!-- Os quadrantes de status sao inseridos aqui pelo JS (garantirPainelStatusInicio) -->
-
-        <!-- PIX do mes -->
-        <section class="panel" id="secaoPixMes">
-          <div class="panel-head">
-            <h3>PIX Doutores do mes</h3>
-            <p>Somente lancamentos do periodo e cidade selecionados</p>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Data</th><th>Cidade</th><th>Doutor</th><th>Paciente</th>
-                  <th>Valor</th><th>Descontado</th><th>Pendente</th>
-                </tr>
-              </thead>
-              <tbody id="tabelaPixMes"></tbody>
-            </table>
-          </div>
-        </section>
-      </section>
-
-      <!-- ADMIN -->
-      <section id="adminView" class="hidden">
-        <header class="hero">
-          <div>
-            <h2>Administracao</h2>
-            <p>Cadastro e manutencao dos doutores por competencia</p>
-          </div>
-        </header>
-
-        <section class="panel">
-          <div class="panel-head"><h3>Novo Doutor</h3><p>Adicionar novo doutor na base</p></div>
-          <div class="admin-form-grid">
-            <input id="novoNome"    type="text"   placeholder="Nome do doutor" />
-            <input id="novoCredito" type="number" step="0.01" placeholder="Credito base" />
-            <input id="novaPixKey"  type="text"   placeholder="Chave Pix" />
-            <select id="novoAtivo">
-              <option value="true">Ativo</option>
-              <option value="false">Inativo</option>
-            </select>
-          </div>
-          <div class="sidebar-actions" style="margin-top:16px;">
-            <button id="btnAdicionarDoutor" class="btn btn-primary">Adicionar Doutor</button>
-          </div>
-          <div id="adminMessage" class="auth-message"></div>
-        </section>
-
-        <section class="panel">
-          <div class="panel-head">
-            <h3>Doutores cadastrados</h3>
-            <p>Edicao vinculada a competencia selecionada no filtro. Inativos aparecem em vermelho no final da lista.</p>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Nome</th>
-                  <th>Credito base</th>
-                  <th>Credito inicial</th>
-                  <th>Utilizado</th>
-                  <th>Saldo</th>
-                  <th>Chave Pix</th>
-                  <th>Ativo</th>
-                  <th>Observacao</th>
-                  <th>Atualizado por</th>
-                  <th>Data inativacao</th>
-                  <th>Acoes</th>
-                </tr>
-              </thead>
-              <tbody id="tabelaAdminDoutores"></tbody>
-            </table>
-          </div>
-        </section>
-      </section>
-    </main>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./js/supabase-config.js"></script>
-  <script src="./js/app.js"></script>
-  <script>
-    (function () {
-      // ⚠️ Troque estes dois valores pelos seus, antes de salvar:
-      var WORKER_URL = "https://dashboard-pixdoutores-trigger.topesteticabucal-gerencia2.workers.dev/";
-      var DASHBOARD_SECRET = "pixdoutores-2026-k9m";
-      var intervaloCountdown = null;
-
-      console.log("[cooldown] script carregado. WORKER_URL =", WORKER_URL);
-
-      function formatarTempo(ms) {
-        var totalSegundos = Math.ceil(ms / 1000);
-        var minutos = Math.floor(totalSegundos / 60);
-        var segundos = totalSegundos % 60;
-        return minutos + ":" + String(segundos).padStart(2, "0");
-      }
-
-      function iniciarCountdown(btn, textoBase, restanteMs) {
-        console.log("[cooldown] iniciarCountdown chamado com restanteMs =", restanteMs);
-        if (intervaloCountdown) clearInterval(intervaloCountdown);
-        var fim = Date.now() + restanteMs;
-        btn.disabled = true;
-
-        function atualizar() {
-          var restante = fim - Date.now();
-          if (restante <= 0) {
-            clearInterval(intervaloCountdown);
-            intervaloCountdown = null;
-            btn.disabled = false;
-            btn.textContent = textoBase;
-            return;
-          }
-          btn.textContent = "⏳ Aguarde " + formatarTempo(restante);
-        }
-
-        atualizar();
-        intervaloCountdown = setInterval(atualizar, 1000);
-      }
-
-      async function consultarCooldown(btn, textoBase) {
-        try {
-          console.log("[cooldown] consultando status inicial...");
-          var resp = await fetch(WORKER_URL, { method: "GET" });
-          var data = await resp.json();
-          console.log("[cooldown] resposta do GET:", data);
-          if (data.restante_ms > 0) {
-            iniciarCountdown(btn, textoBase, data.restante_ms);
-          }
-        } catch (e) {
-          console.error("[cooldown] Erro ao consultar status do cooldown:", e);
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        var btn = document.getElementById("btnAtualizarDados");
-        if (!btn) { console.warn("[cooldown] botão #btnAtualizarDados não encontrado no HTML!"); return; }
-        var textoBase = btn.textContent;
-        console.log("[cooldown] botão encontrado, texto base =", textoBase);
-
-        consultarCooldown(btn, textoBase);
-
-        btn.addEventListener("click", async function () {
-          console.log("[cooldown] botão clicado. disabled?", btn.disabled);
-          if (btn.disabled) return;
-          btn.disabled = true;
-          btn.textContent = "Iniciando...";
-          try {
-            var resp = await fetch(WORKER_URL, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "X-Dashboard-Secret": DASHBOARD_SECRET,
-              },
-              body: JSON.stringify({ workflow: "coleta_pix.yml" }),
-            });
-            var data = await resp.json();
-            console.log("[cooldown] resposta do POST:", resp.status, data);
-
-            if (data.ok) {
-              btn.textContent = "✅ Atualização iniciada!";
-              console.log("[cooldown] vou chamar iniciarCountdown em 2 segundos...");
-              setTimeout(function () {
-                console.log("[cooldown] chamando iniciarCountdown agora.");
-                iniciarCountdown(btn, textoBase, data.restante_ms || 10 * 60 * 1000);
-              }, 2000);
-            } else if (data.cooldown) {
-              console.log("[cooldown] servidor disse que ainda está em cooldown.");
-              iniciarCountdown(btn, textoBase, data.restante_ms);
-            } else {
-              btn.textContent = "❌ Erro ao iniciar";
-              console.error("[cooldown] erro retornado pelo Worker:", data.erro);
-              setTimeout(function () { btn.disabled = false; btn.textContent = textoBase; }, 5000);
-            }
-          } catch (e) {
-            console.error("[cooldown] Erro de conexão ao chamar o Worker:", e);
-            btn.textContent = "❌ Erro de conexão";
-            setTimeout(function () { btn.disabled = false; btn.textContent = textoBase; }, 5000);
-          }
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
