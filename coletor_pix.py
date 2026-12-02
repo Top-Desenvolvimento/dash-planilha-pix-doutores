@@ -18,8 +18,12 @@ from regras_doutores import (
 )
 
 
-USUARIO = "MANUS"
-SENHA = "MANUS2026"
+# Login do sistema da clínica: vem dos Secrets do GitHub (Settings > Secrets and variables > Actions),
+# nunca escrito aqui no código, porque o repositório é público.
+USUARIO = os.getenv("CLINICA_USUARIO", "").strip()
+SENHA = os.getenv("CLINICA_SENHA", "").strip()
+if not USUARIO or not SENHA:
+    raise SystemExit("[ERRO] Faltam os Secrets CLINICA_USUARIO e CLINICA_SENHA no GitHub (Settings > Secrets and variables > Actions).")
 ANO_REFERENCIA = 2026
 MODO_COLETA = os.getenv("MODO_COLETA", "rapido").strip().lower()
 
