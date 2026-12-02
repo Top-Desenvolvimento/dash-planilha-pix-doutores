@@ -1,47 +1,10 @@
 {
   "competencia": "2026-12",
-  "gerado_em": "2026-12-02T09:35:36.491140",
-  "quantidade_total": 18,
-  "valor_total": 2145.0,
-  "valor_total_descontado": 564.0,
-  "valor_total_pendente": 1581.0,
-  "por_unidade": [
-    {
-      "unidade": "Caxias",
-      "quantidade": 3,
-      "valor": 360.0
-    },
-    {
-      "unidade": "Farroupilha",
-      "quantidade": 2,
-      "valor": 204.0
-    },
-    {
-      "unidade": "Soledade",
-      "quantidade": 13,
-      "valor": 1581.0
-    }
-  ],
-  "por_doutor": [
-    {
-      "doutor": "Everlize Cipriani",
-      "quantidade": 2,
-      "valor_descontado": 204.0
-    },
-    {
-      "doutor": "Franciele Pedrotti",
-      "quantidade": 3,
-      "valor_descontado": 360.0
-    },
-    {
-      "doutor": "Gabrielle Marchezann",
-      "quantidade": 5,
-      "valor_descontado": 0.0
-    },
-    {
-      "doutor": "Luisa Moraes Lucas",
-      "quantidade": 8,
-      "valor_descontado": 0.0
-    }
-  ]
+  "gerado_em": "2026-12-02T17:44:16.330941",
+  "quantidade_total": 0,
+  "valor_total": 0,
+  "valor_total_descontado": 0,
+  "valor_total_pendente": 0,
+  "por_unidade": [],
+  "por_doutor": []
 }

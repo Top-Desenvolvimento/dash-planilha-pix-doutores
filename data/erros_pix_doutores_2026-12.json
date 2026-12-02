@@ -1,14 +1,56 @@
 [
   {
+    "unidade": "Caxias",
+    "competencia": "2026-12",
+    "erro": "Menu Finanças não encontrado.",
+    "coletado_em": "2026-12-02T17:43:14.172799"
+  },
+  {
+    "unidade": "Farroupilha",
+    "competencia": "2026-12",
+    "erro": "Menu Finanças não encontrado.",
+    "coletado_em": "2026-12-02T17:43:16.660806"
+  },
+  {
+    "unidade": "Bento",
+    "competencia": "2026-12",
+    "erro": "Menu Finanças não encontrado.",
+    "coletado_em": "2026-12-02T17:43:19.152955"
+  },
+  {
+    "unidade": "Encantado",
+    "competencia": "2026-12",
+    "erro": "Menu Finanças não encontrado.",
+    "coletado_em": "2026-12-02T17:43:21.603491"
+  },
+  {
+    "unidade": "Soledade",
+    "competencia": "2026-12",
+    "erro": "Menu Finanças não encontrado.",
+    "coletado_em": "2026-12-02T17:43:24.089859"
+  },
+  {
     "unidade": "Garibaldi",
     "competencia": "2026-12",
     "erro": "Menu Finanças não encontrado.",
-    "coletado_em": "2026-12-02T09:32:53.284390"
+    "coletado_em": "2026-12-02T17:43:26.356397"
+  },
+  {
+    "unidade": "Veranopolis",
+    "competencia": "2026-12",
+    "erro": "Menu Finanças não encontrado.",
+    "coletado_em": "2026-12-02T17:43:28.672453"
   },
   {
     "unidade": "Ssdocai",
     "competencia": "2026-12",
     "erro": "Timeout ao acessar sistema",
-    "coletado_em": "2026-12-02T09:34:37.379335"
+    "coletado_em": "2026-12-02T17:44:13.745593"
+  },
+  {
+    "unidade": "FloresDaCunha",
+    "competencia": "2026-12",
+    "erro": "Menu Finanças não encontrado.",
+    "coletado_em": "2026-12-02T17:44:16.235855"
   }
 ]
