@@ -3,7 +3,7 @@
   "titulo_dashboard": "PIX Doutores",
   "arquivo_origem": "pix_doutores.json",
   "ano_referencia": 2026,
-  "gerado_em": "01/12/2026 14:41",
+  "gerado_em": "02/12/2026 06:35",
   "meses_disponiveis": [
     "2026-01",
     "2026-02",
@@ -161242,13 +161242,13 @@
       "origem": "Recebido de Rayssa Dos Santos Conceição (28665) (Parcela 5/48) Pago por: O paciente",
       "valor": 120.0,
       "valor_com_descontos": 120.0,
-      "credito_antes": 10000.0,
+      "credito_antes": 9640.0,
       "valor_descontado": 120.0,
-      "credito_depois": 9880.0,
-      "utilizado_depois": 120.0,
+      "credito_depois": 9520.0,
+      "utilizado_depois": 480.0,
       "pendente": 0.0,
       "linha_original": "01/12/2026\tPix Doutores\nFranciele Pedrotti\tRecebido de Rayssa Dos Santos Conceição (28665) (Parcela 5/48) Pago por: O paciente\t120,00 C\t120,00 C\t1\t\t\t120,00\t120,00",
-      "coletado_em": "2026-12-01T17:35:10.013227"
+      "coletado_em": "2026-12-02T09:28:53.859767"
     },
     {
       "unidade": "Caxias",
@@ -161265,13 +161265,13 @@
       "origem": "Recebido de Rafael Alvino da Silva (50543) (Parcela 4/48) Pago por: Amanda Fernandes Madrid",
       "valor": 120.0,
       "valor_com_descontos": 120.0,
-      "credito_antes": 9880.0,
+      "credito_antes": 9520.0,
       "valor_descontado": 120.0,
-      "credito_depois": 9760.0,
-      "utilizado_depois": 240.0,
+      "credito_depois": 9400.0,
+      "utilizado_depois": 600.0,
       "pendente": 0.0,
       "linha_original": "01/12/2026\tPix Doutores\nFranciele Pedrotti\tRecebido de Rafael Alvino da Silva (50543) (Parcela 4/48) Pago por: Amanda Fernandes Madrid\t120,00 C\t120,00 C\t1\t\t\t240,00\t240,00",
-      "coletado_em": "2026-12-01T17:35:10.022438"
+      "coletado_em": "2026-12-02T09:28:53.872288"
     },
     {
       "unidade": "Caxias",
@@ -161288,13 +161288,13 @@
       "origem": "Recebido de Brunela Borf (47301) (Parcela 10/48) Pago por: O paciente",
       "valor": 120.0,
       "valor_com_descontos": 120.0,
-      "credito_antes": 9760.0,
+      "credito_antes": 9400.0,
       "valor_descontado": 120.0,
-      "credito_depois": 9640.0,
-      "utilizado_depois": 360.0,
+      "credito_depois": 9280.0,
+      "utilizado_depois": 720.0,
       "pendente": 0.0,
       "linha_original": "01/12/2026\tPix Doutores\nFranciele Pedrotti\tRecebido de Brunela Borf (47301) (Parcela 10/48) Pago por: O paciente\t120,00 C\t120,00 C\t1\t\t\t360,00\t360,00",
-      "coletado_em": "2026-12-01T17:35:10.031143"
+      "coletado_em": "2026-12-02T09:28:53.884592"
     },
     {
       "unidade": "Farroupilha",
@@ -161311,13 +161311,36 @@
       "origem": "Recebido de Cleverson Ezequias Pires (140277) (Parcela 21/48) Pago por: Izabel Tavares Pires",
       "valor": 99.0,
       "valor_com_descontos": 99.0,
-      "credito_antes": 2000.0,
+      "credito_antes": 1901.0,
       "valor_descontado": 99.0,
-      "credito_depois": 1901.0,
-      "utilizado_depois": 99.0,
+      "credito_depois": 1802.0,
+      "utilizado_depois": 198.0,
       "pendente": 0.0,
-      "linha_original": "01/12/2026\tPix Doutores\nEverlize Cipriani\tRecebido de Cleverson Ezequias Pires (140277) (Parcela 21/48) Pago por: Izabel Tavares Pires\t99,00 C\t99,00 C\t1\t\t\t214,00\t214,00",
-      "coletado_em": "2026-12-01T17:36:07.709420"
+      "linha_original": "01/12/2026\tPix Doutores\nEverlize Cipriani\tRecebido de Cleverson Ezequias Pires (140277) (Parcela 21/48) Pago por: Izabel Tavares Pires\t99,00 C\t99,00 C\t1\t\t\t-2,81\t-2,81",
+      "coletado_em": "2026-12-02T09:29:53.079808"
+    },
+    {
+      "unidade": "Farroupilha",
+      "data": "01/12/2026",
+      "competencia": "2026-12",
+      "metodo_pagamento": "Pix Doutores",
+      "responsavel_fiscal_lido": "Everlize Cipriani",
+      "doutor_id": "14",
+      "doutor_final": "Everlize Cipriani",
+      "doutor_encontrado": true,
+      "paciente": "Recebido de Clara Ribeiro da Silva Pago por: Bruna Ribeiro da Silva",
+      "codigo_origem": "151458",
+      "parcela": "26/48",
+      "origem": "Recebido de Clara Ribeiro da Silva (151458) (Parcela 26/48) Pago por: Bruna Ribeiro da Silva",
+      "valor": 105.0,
+      "valor_com_descontos": 105.0,
+      "credito_antes": 1802.0,
+      "valor_descontado": 105.0,
+      "credito_depois": 1697.0,
+      "utilizado_depois": 303.0,
+      "pendente": 0.0,
+      "linha_original": "01/12/2026\tPix Doutores\nEverlize Cipriani\tRecebido de Clara Ribeiro da Silva (151458) (Parcela 26/48) Pago por: Bruna Ribeiro da Silva\t105,00 C\t105,00 C\t1\t\t\t1.223,19\t1.216,59",
+      "coletado_em": "2026-12-02T09:29:53.209738"
     },
     {
       "unidade": "Soledade",
@@ -161340,7 +161363,7 @@
       "utilizado_depois": 0.0,
       "pendente": 105.0,
       "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Tiago Vasconcelos dos Santos (10884) (Parcela 27/48) Pago por: O paciente\t105,00 C\t105,00 C\t1\t\t\t210,00\t208,44",
-      "coletado_em": "2026-12-01T17:39:00.514723"
+      "coletado_em": "2026-12-02T09:32:50.497410"
     },
     {
       "unidade": "Soledade",
@@ -161363,7 +161386,7 @@
       "utilizado_depois": 0.0,
       "pendente": 199.0,
       "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Talisson Micael Fernandes da Silva (12500) (Parcela 1/1) Pago por: O paciente\t199,00 C\t199,00 C\t1\t\t\t409,00\t407,44",
-      "coletado_em": "2026-12-01T17:39:00.523777"
+      "coletado_em": "2026-12-02T09:32:50.508811"
     },
     {
       "unidade": "Soledade",
@@ -161386,7 +161409,7 @@
       "utilizado_depois": 0.0,
       "pendente": 199.0,
       "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Luis Carlos Costa Ferreira (12528) (Parcela 1/1) Pago por: O paciente\t199,00 C\t199,00 C\t1\t\t\t608,00\t606,44",
-      "coletado_em": "2026-12-01T17:39:00.532819"
+      "coletado_em": "2026-12-02T09:32:50.520354"
     },
     {
       "unidade": "Soledade",
@@ -161409,7 +161432,7 @@
       "utilizado_depois": 0.0,
       "pendente": 99.0,
       "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Talisson Micael Fernandes da Silva (12500) (Parcela 1/48) Pago por: O paciente\t99,00 C\t99,00 C\t1\t\t\t707,00\t705,44",
-      "coletado_em": "2026-12-01T17:39:00.542227"
+      "coletado_em": "2026-12-02T09:32:50.532205"
     },
     {
       "unidade": "Soledade",
@@ -161432,7 +161455,7 @@
       "utilizado_depois": 0.0,
       "pendente": 115.0,
       "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Elisa Camini Silva (12272) (Parcela 9/48) Pago por: O paciente\t115,00 C\t115,00 C\t1\t\t\t822,00\t820,44",
-      "coletado_em": "2026-12-01T17:39:00.551169"
+      "coletado_em": "2026-12-02T09:32:50.543806"
     },
     {
       "unidade": "Soledade",
@@ -161455,7 +161478,168 @@
       "utilizado_depois": 0.0,
       "pendente": 95.0,
       "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Renan Oliveira da Silva (1329) (Parcela 33/48) Pago por: O paciente\t95,00 C\t95,00 C\t1\t\t\t917,00\t915,44",
-      "coletado_em": "2026-12-01T17:39:00.560616"
+      "coletado_em": "2026-12-02T09:32:50.554875"
+    },
+    {
+      "unidade": "Soledade",
+      "data": "01/12/2026",
+      "competencia": "2026-12",
+      "metodo_pagamento": "Pix Doutores",
+      "responsavel_fiscal_lido": "Luisa Moraes Lucas",
+      "doutor_id": null,
+      "doutor_final": "Luisa Moraes Lucas",
+      "doutor_encontrado": false,
+      "paciente": "Recebido de Cleomar Numer Hoffmann Pago por: O paciente",
+      "codigo_origem": "10299",
+      "parcela": "30/48",
+      "origem": "Recebido de Cleomar Numer Hoffmann (10299) (Parcela 30/48) Pago por: O paciente",
+      "valor": 99.0,
+      "valor_com_descontos": 99.0,
+      "credito_antes": 0.0,
+      "valor_descontado": 0.0,
+      "credito_depois": 0.0,
+      "utilizado_depois": 0.0,
+      "pendente": 99.0,
+      "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Cleomar Numer Hoffmann (10299) (Parcela 30/48) Pago por: O paciente\t99,00 C\t99,00 C\t1\t\t\t1.016,00\t1.014,44",
+      "coletado_em": "2026-12-02T09:32:50.566700"
+    },
+    {
+      "unidade": "Soledade",
+      "data": "01/12/2026",
+      "competencia": "2026-12",
+      "metodo_pagamento": "Pix Doutores",
+      "responsavel_fiscal_lido": "Luisa Moraes Lucas",
+      "doutor_id": null,
+      "doutor_final": "Luisa Moraes Lucas",
+      "doutor_encontrado": false,
+      "paciente": "Recebido de Cleomar Numer Hoffmann Pago por: O paciente",
+      "codigo_origem": "10299",
+      "parcela": "1/1",
+      "origem": "Recebido de Cleomar Numer Hoffmann (10299) (Parcela 1/1) Pago por: O paciente",
+      "valor": 169.0,
+      "valor_com_descontos": 169.0,
+      "credito_antes": 0.0,
+      "valor_descontado": 0.0,
+      "credito_depois": 0.0,
+      "utilizado_depois": 0.0,
+      "pendente": 169.0,
+      "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Cleomar Numer Hoffmann (10299) (Parcela 1/1) Pago por: O paciente\t169,00 C\t169,00 C\t1\t\t\t1.185,00\t1.183,44",
+      "coletado_em": "2026-12-02T09:32:50.577867"
+    },
+    {
+      "unidade": "Soledade",
+      "data": "01/12/2026",
+      "competencia": "2026-12",
+      "metodo_pagamento": "Pix Doutores",
+      "responsavel_fiscal_lido": "Gabrielle Marchezann",
+      "doutor_id": null,
+      "doutor_final": "Gabrielle Marchezann",
+      "doutor_encontrado": false,
+      "paciente": "Recebido de Marciele Nunes Dos Santos Pago por: O paciente",
+      "codigo_origem": "3878",
+      "parcela": "21/48",
+      "origem": "Recebido de Marciele Nunes Dos Santos (3878) (Parcela 21/48) Pago por: O paciente",
+      "valor": 85.0,
+      "valor_com_descontos": 85.0,
+      "credito_antes": 0.0,
+      "valor_descontado": 0.0,
+      "credito_depois": 0.0,
+      "utilizado_depois": 0.0,
+      "pendente": 85.0,
+      "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Marciele Nunes Dos Santos (3878) (Parcela 21/48) Pago por: O paciente\t85,00 C\t85,00 C\t1\t\t\t1.588,00\t1.584,47",
+      "coletado_em": "2026-12-02T09:32:50.625489"
+    },
+    {
+      "unidade": "Soledade",
+      "data": "01/12/2026",
+      "competencia": "2026-12",
+      "metodo_pagamento": "Pix Doutores",
+      "responsavel_fiscal_lido": "Gabrielle Marchezann",
+      "doutor_id": null,
+      "doutor_final": "Gabrielle Marchezann",
+      "doutor_encontrado": false,
+      "paciente": "Recebido de Daniela de Oliveira Sutil Pago por: O paciente",
+      "codigo_origem": "12539",
+      "parcela": "1/48",
+      "origem": "Recebido de Daniela de Oliveira Sutil (12539) (Parcela 1/48) Pago por: O paciente",
+      "valor": 99.0,
+      "valor_com_descontos": 99.0,
+      "credito_antes": 0.0,
+      "valor_descontado": 0.0,
+      "credito_depois": 0.0,
+      "utilizado_depois": 0.0,
+      "pendente": 99.0,
+      "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Daniela de Oliveira Sutil (12539) (Parcela 1/48) Pago por: O paciente\t99,00 C\t99,00 C\t1\t\t\t1.891,00\t1.887,47",
+      "coletado_em": "2026-12-02T09:32:50.660957"
+    },
+    {
+      "unidade": "Soledade",
+      "data": "01/12/2026",
+      "competencia": "2026-12",
+      "metodo_pagamento": "Pix Doutores",
+      "responsavel_fiscal_lido": "Gabrielle Marchezann",
+      "doutor_id": null,
+      "doutor_final": "Gabrielle Marchezann",
+      "doutor_encontrado": false,
+      "paciente": "Recebido de Roberta Sara de Araújo Magalhães Pago por: O paciente",
+      "codigo_origem": "11601",
+      "parcela": "20/48",
+      "origem": "Recebido de Roberta Sara de Araújo Magalhães (11601) (Parcela 20/48) Pago por: O paciente",
+      "valor": 120.0,
+      "valor_com_descontos": 120.0,
+      "credito_antes": 0.0,
+      "valor_descontado": 0.0,
+      "credito_depois": 0.0,
+      "utilizado_depois": 0.0,
+      "pendente": 120.0,
+      "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Roberta Sara de Araújo Magalhães (11601) (Parcela 20/48) Pago por: O paciente\t120,00 C\t120,00 C\t1\t\t\t2.111,00\t2.107,47",
+      "coletado_em": "2026-12-02T09:32:50.683238"
+    },
+    {
+      "unidade": "Soledade",
+      "data": "01/12/2026",
+      "competencia": "2026-12",
+      "metodo_pagamento": "Pix Doutores",
+      "responsavel_fiscal_lido": "Gabrielle Marchezann",
+      "doutor_id": null,
+      "doutor_final": "Gabrielle Marchezann",
+      "doutor_encontrado": false,
+      "paciente": "Recebido de Vagner Lindomar de Oliveira Pago por: O paciente",
+      "codigo_origem": "6829",
+      "parcela": "35/48",
+      "origem": "Recebido de Vagner Lindomar de Oliveira (6829) (Parcela 35/48) Pago por: O paciente",
+      "valor": 98.0,
+      "valor_com_descontos": 98.0,
+      "credito_antes": 0.0,
+      "valor_descontado": 0.0,
+      "credito_depois": 0.0,
+      "utilizado_depois": 0.0,
+      "pendente": 98.0,
+      "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Vagner Lindomar de Oliveira (6829) (Parcela 35/48) Pago por: O paciente\t98,00 C\t98,00 C\t1\t\t\t2.738,00\t2.722,36",
+      "coletado_em": "2026-12-02T09:32:50.706295"
+    },
+    {
+      "unidade": "Soledade",
+      "data": "01/12/2026",
+      "competencia": "2026-12",
+      "metodo_pagamento": "Pix Doutores",
+      "responsavel_fiscal_lido": "Gabrielle Marchezann",
+      "doutor_id": null,
+      "doutor_final": "Gabrielle Marchezann",
+      "doutor_encontrado": false,
+      "paciente": "Recebido de Alexia da Silva Falkembach Pago por: O paciente",
+      "codigo_origem": "10471",
+      "parcela": "29/48",
+      "origem": "Recebido de Alexia da Silva Falkembach (10471) (Parcela 29/48) Pago por: O paciente",
+      "valor": 99.0,
+      "valor_com_descontos": 99.0,
+      "credito_antes": 0.0,
+      "valor_descontado": 0.0,
+      "credito_depois": 0.0,
+      "utilizado_depois": 0.0,
+      "pendente": 99.0,
+      "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Alexia da Silva Falkembach (10471) (Parcela 29/48) Pago por: O paciente\t99,00 C\t99,00 C\t1\t\t\t3.196,00\t3.175,34",
+      "coletado_em": "2026-12-02T09:32:50.739638"
     }
   ],
   "erros": [
@@ -161601,13 +161785,13 @@
       "unidade": "Garibaldi",
       "competencia": "2026-12",
       "erro": "Menu Finanças não encontrado.",
-      "coletado_em": "2026-12-01T17:39:02.261169"
+      "coletado_em": "2026-12-02T09:32:53.284390"
     },
     {
       "unidade": "Ssdocai",
       "competencia": "2026-12",
       "erro": "Timeout ao acessar sistema",
-      "coletado_em": "2026-12-01T17:40:44.949576"
+      "coletado_em": "2026-12-02T09:34:37.379335"
     }
   ],
   "registros_por_competencia": {
@@ -322856,13 +323040,13 @@
         "origem": "Recebido de Rayssa Dos Santos Conceição (28665) (Parcela 5/48) Pago por: O paciente",
         "valor": 120.0,
         "valor_com_descontos": 120.0,
-        "credito_antes": 10000.0,
+        "credito_antes": 9640.0,
         "valor_descontado": 120.0,
-        "credito_depois": 9880.0,
-        "utilizado_depois": 120.0,
+        "credito_depois": 9520.0,
+        "utilizado_depois": 480.0,
         "pendente": 0.0,
         "linha_original": "01/12/2026\tPix Doutores\nFranciele Pedrotti\tRecebido de Rayssa Dos Santos Conceição (28665) (Parcela 5/48) Pago por: O paciente\t120,00 C\t120,00 C\t1\t\t\t120,00\t120,00",
-        "coletado_em": "2026-12-01T17:35:10.013227"
+        "coletado_em": "2026-12-02T09:28:53.859767"
       },
       {
         "unidade": "Caxias",
@@ -322879,13 +323063,13 @@
         "origem": "Recebido de Rafael Alvino da Silva (50543) (Parcela 4/48) Pago por: Amanda Fernandes Madrid",
         "valor": 120.0,
         "valor_com_descontos": 120.0,
-        "credito_antes": 9880.0,
+        "credito_antes": 9520.0,
         "valor_descontado": 120.0,
-        "credito_depois": 9760.0,
-        "utilizado_depois": 240.0,
+        "credito_depois": 9400.0,
+        "utilizado_depois": 600.0,
         "pendente": 0.0,
         "linha_original": "01/12/2026\tPix Doutores\nFranciele Pedrotti\tRecebido de Rafael Alvino da Silva (50543) (Parcela 4/48) Pago por: Amanda Fernandes Madrid\t120,00 C\t120,00 C\t1\t\t\t240,00\t240,00",
-        "coletado_em": "2026-12-01T17:35:10.022438"
+        "coletado_em": "2026-12-02T09:28:53.872288"
       },
       {
         "unidade": "Caxias",
@@ -322902,13 +323086,13 @@
         "origem": "Recebido de Brunela Borf (47301) (Parcela 10/48) Pago por: O paciente",
         "valor": 120.0,
         "valor_com_descontos": 120.0,
-        "credito_antes": 9760.0,
+        "credito_antes": 9400.0,
         "valor_descontado": 120.0,
-        "credito_depois": 9640.0,
-        "utilizado_depois": 360.0,
+        "credito_depois": 9280.0,
+        "utilizado_depois": 720.0,
         "pendente": 0.0,
         "linha_original": "01/12/2026\tPix Doutores\nFranciele Pedrotti\tRecebido de Brunela Borf (47301) (Parcela 10/48) Pago por: O paciente\t120,00 C\t120,00 C\t1\t\t\t360,00\t360,00",
-        "coletado_em": "2026-12-01T17:35:10.031143"
+        "coletado_em": "2026-12-02T09:28:53.884592"
       },
       {
         "unidade": "Farroupilha",
@@ -322925,13 +323109,36 @@
         "origem": "Recebido de Cleverson Ezequias Pires (140277) (Parcela 21/48) Pago por: Izabel Tavares Pires",
         "valor": 99.0,
         "valor_com_descontos": 99.0,
-        "credito_antes": 2000.0,
+        "credito_antes": 1901.0,
         "valor_descontado": 99.0,
-        "credito_depois": 1901.0,
-        "utilizado_depois": 99.0,
+        "credito_depois": 1802.0,
+        "utilizado_depois": 198.0,
         "pendente": 0.0,
-        "linha_original": "01/12/2026\tPix Doutores\nEverlize Cipriani\tRecebido de Cleverson Ezequias Pires (140277) (Parcela 21/48) Pago por: Izabel Tavares Pires\t99,00 C\t99,00 C\t1\t\t\t214,00\t214,00",
-        "coletado_em": "2026-12-01T17:36:07.709420"
+        "linha_original": "01/12/2026\tPix Doutores\nEverlize Cipriani\tRecebido de Cleverson Ezequias Pires (140277) (Parcela 21/48) Pago por: Izabel Tavares Pires\t99,00 C\t99,00 C\t1\t\t\t-2,81\t-2,81",
+        "coletado_em": "2026-12-02T09:29:53.079808"
+      },
+      {
+        "unidade": "Farroupilha",
+        "data": "01/12/2026",
+        "competencia": "2026-12",
+        "metodo_pagamento": "Pix Doutores",
+        "responsavel_fiscal_lido": "Everlize Cipriani",
+        "doutor_id": "14",
+        "doutor_final": "Everlize Cipriani",
+        "doutor_encontrado": true,
+        "paciente": "Recebido de Clara Ribeiro da Silva Pago por: Bruna Ribeiro da Silva",
+        "codigo_origem": "151458",
+        "parcela": "26/48",
+        "origem": "Recebido de Clara Ribeiro da Silva (151458) (Parcela 26/48) Pago por: Bruna Ribeiro da Silva",
+        "valor": 105.0,
+        "valor_com_descontos": 105.0,
+        "credito_antes": 1802.0,
+        "valor_descontado": 105.0,
+        "credito_depois": 1697.0,
+        "utilizado_depois": 303.0,
+        "pendente": 0.0,
+        "linha_original": "01/12/2026\tPix Doutores\nEverlize Cipriani\tRecebido de Clara Ribeiro da Silva (151458) (Parcela 26/48) Pago por: Bruna Ribeiro da Silva\t105,00 C\t105,00 C\t1\t\t\t1.223,19\t1.216,59",
+        "coletado_em": "2026-12-02T09:29:53.209738"
       },
       {
         "unidade": "Soledade",
@@ -322954,7 +323161,7 @@
         "utilizado_depois": 0.0,
         "pendente": 105.0,
         "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Tiago Vasconcelos dos Santos (10884) (Parcela 27/48) Pago por: O paciente\t105,00 C\t105,00 C\t1\t\t\t210,00\t208,44",
-        "coletado_em": "2026-12-01T17:39:00.514723"
+        "coletado_em": "2026-12-02T09:32:50.497410"
       },
       {
         "unidade": "Soledade",
@@ -322977,7 +323184,7 @@
         "utilizado_depois": 0.0,
         "pendente": 199.0,
         "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Talisson Micael Fernandes da Silva (12500) (Parcela 1/1) Pago por: O paciente\t199,00 C\t199,00 C\t1\t\t\t409,00\t407,44",
-        "coletado_em": "2026-12-01T17:39:00.523777"
+        "coletado_em": "2026-12-02T09:32:50.508811"
       },
       {
         "unidade": "Soledade",
@@ -323000,7 +323207,7 @@
         "utilizado_depois": 0.0,
         "pendente": 199.0,
         "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Luis Carlos Costa Ferreira (12528) (Parcela 1/1) Pago por: O paciente\t199,00 C\t199,00 C\t1\t\t\t608,00\t606,44",
-        "coletado_em": "2026-12-01T17:39:00.532819"
+        "coletado_em": "2026-12-02T09:32:50.520354"
       },
       {
         "unidade": "Soledade",
@@ -323023,7 +323230,7 @@
         "utilizado_depois": 0.0,
         "pendente": 99.0,
         "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Talisson Micael Fernandes da Silva (12500) (Parcela 1/48) Pago por: O paciente\t99,00 C\t99,00 C\t1\t\t\t707,00\t705,44",
-        "coletado_em": "2026-12-01T17:39:00.542227"
+        "coletado_em": "2026-12-02T09:32:50.532205"
       },
       {
         "unidade": "Soledade",
@@ -323046,7 +323253,7 @@
         "utilizado_depois": 0.0,
         "pendente": 115.0,
         "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Elisa Camini Silva (12272) (Parcela 9/48) Pago por: O paciente\t115,00 C\t115,00 C\t1\t\t\t822,00\t820,44",
-        "coletado_em": "2026-12-01T17:39:00.551169"
+        "coletado_em": "2026-12-02T09:32:50.543806"
       },
       {
         "unidade": "Soledade",
@@ -323069,7 +323276,168 @@
         "utilizado_depois": 0.0,
         "pendente": 95.0,
         "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Renan Oliveira da Silva (1329) (Parcela 33/48) Pago por: O paciente\t95,00 C\t95,00 C\t1\t\t\t917,00\t915,44",
-        "coletado_em": "2026-12-01T17:39:00.560616"
+        "coletado_em": "2026-12-02T09:32:50.554875"
+      },
+      {
+        "unidade": "Soledade",
+        "data": "01/12/2026",
+        "competencia": "2026-12",
+        "metodo_pagamento": "Pix Doutores",
+        "responsavel_fiscal_lido": "Luisa Moraes Lucas",
+        "doutor_id": null,
+        "doutor_final": "Luisa Moraes Lucas",
+        "doutor_encontrado": false,
+        "paciente": "Recebido de Cleomar Numer Hoffmann Pago por: O paciente",
+        "codigo_origem": "10299",
+        "parcela": "30/48",
+        "origem": "Recebido de Cleomar Numer Hoffmann (10299) (Parcela 30/48) Pago por: O paciente",
+        "valor": 99.0,
+        "valor_com_descontos": 99.0,
+        "credito_antes": 0.0,
+        "valor_descontado": 0.0,
+        "credito_depois": 0.0,
+        "utilizado_depois": 0.0,
+        "pendente": 99.0,
+        "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Cleomar Numer Hoffmann (10299) (Parcela 30/48) Pago por: O paciente\t99,00 C\t99,00 C\t1\t\t\t1.016,00\t1.014,44",
+        "coletado_em": "2026-12-02T09:32:50.566700"
+      },
+      {
+        "unidade": "Soledade",
+        "data": "01/12/2026",
+        "competencia": "2026-12",
+        "metodo_pagamento": "Pix Doutores",
+        "responsavel_fiscal_lido": "Luisa Moraes Lucas",
+        "doutor_id": null,
+        "doutor_final": "Luisa Moraes Lucas",
+        "doutor_encontrado": false,
+        "paciente": "Recebido de Cleomar Numer Hoffmann Pago por: O paciente",
+        "codigo_origem": "10299",
+        "parcela": "1/1",
+        "origem": "Recebido de Cleomar Numer Hoffmann (10299) (Parcela 1/1) Pago por: O paciente",
+        "valor": 169.0,
+        "valor_com_descontos": 169.0,
+        "credito_antes": 0.0,
+        "valor_descontado": 0.0,
+        "credito_depois": 0.0,
+        "utilizado_depois": 0.0,
+        "pendente": 169.0,
+        "linha_original": "01/12/2026\tPix Doutores\nLuisa Moraes Lucas\tRecebido de Cleomar Numer Hoffmann (10299) (Parcela 1/1) Pago por: O paciente\t169,00 C\t169,00 C\t1\t\t\t1.185,00\t1.183,44",
+        "coletado_em": "2026-12-02T09:32:50.577867"
+      },
+      {
+        "unidade": "Soledade",
+        "data": "01/12/2026",
+        "competencia": "2026-12",
+        "metodo_pagamento": "Pix Doutores",
+        "responsavel_fiscal_lido": "Gabrielle Marchezann",
+        "doutor_id": null,
+        "doutor_final": "Gabrielle Marchezann",
+        "doutor_encontrado": false,
+        "paciente": "Recebido de Marciele Nunes Dos Santos Pago por: O paciente",
+        "codigo_origem": "3878",
+        "parcela": "21/48",
+        "origem": "Recebido de Marciele Nunes Dos Santos (3878) (Parcela 21/48) Pago por: O paciente",
+        "valor": 85.0,
+        "valor_com_descontos": 85.0,
+        "credito_antes": 0.0,
+        "valor_descontado": 0.0,
+        "credito_depois": 0.0,
+        "utilizado_depois": 0.0,
+        "pendente": 85.0,
+        "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Marciele Nunes Dos Santos (3878) (Parcela 21/48) Pago por: O paciente\t85,00 C\t85,00 C\t1\t\t\t1.588,00\t1.584,47",
+        "coletado_em": "2026-12-02T09:32:50.625489"
+      },
+      {
+        "unidade": "Soledade",
+        "data": "01/12/2026",
+        "competencia": "2026-12",
+        "metodo_pagamento": "Pix Doutores",
+        "responsavel_fiscal_lido": "Gabrielle Marchezann",
+        "doutor_id": null,
+        "doutor_final": "Gabrielle Marchezann",
+        "doutor_encontrado": false,
+        "paciente": "Recebido de Daniela de Oliveira Sutil Pago por: O paciente",
+        "codigo_origem": "12539",
+        "parcela": "1/48",
+        "origem": "Recebido de Daniela de Oliveira Sutil (12539) (Parcela 1/48) Pago por: O paciente",
+        "valor": 99.0,
+        "valor_com_descontos": 99.0,
+        "credito_antes": 0.0,
+        "valor_descontado": 0.0,
+        "credito_depois": 0.0,
+        "utilizado_depois": 0.0,
+        "pendente": 99.0,
+        "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Daniela de Oliveira Sutil (12539) (Parcela 1/48) Pago por: O paciente\t99,00 C\t99,00 C\t1\t\t\t1.891,00\t1.887,47",
+        "coletado_em": "2026-12-02T09:32:50.660957"
+      },
+      {
+        "unidade": "Soledade",
+        "data": "01/12/2026",
+        "competencia": "2026-12",
+        "metodo_pagamento": "Pix Doutores",
+        "responsavel_fiscal_lido": "Gabrielle Marchezann",
+        "doutor_id": null,
+        "doutor_final": "Gabrielle Marchezann",
+        "doutor_encontrado": false,
+        "paciente": "Recebido de Roberta Sara de Araújo Magalhães Pago por: O paciente",
+        "codigo_origem": "11601",
+        "parcela": "20/48",
+        "origem": "Recebido de Roberta Sara de Araújo Magalhães (11601) (Parcela 20/48) Pago por: O paciente",
+        "valor": 120.0,
+        "valor_com_descontos": 120.0,
+        "credito_antes": 0.0,
+        "valor_descontado": 0.0,
+        "credito_depois": 0.0,
+        "utilizado_depois": 0.0,
+        "pendente": 120.0,
+        "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Roberta Sara de Araújo Magalhães (11601) (Parcela 20/48) Pago por: O paciente\t120,00 C\t120,00 C\t1\t\t\t2.111,00\t2.107,47",
+        "coletado_em": "2026-12-02T09:32:50.683238"
+      },
+      {
+        "unidade": "Soledade",
+        "data": "01/12/2026",
+        "competencia": "2026-12",
+        "metodo_pagamento": "Pix Doutores",
+        "responsavel_fiscal_lido": "Gabrielle Marchezann",
+        "doutor_id": null,
+        "doutor_final": "Gabrielle Marchezann",
+        "doutor_encontrado": false,
+        "paciente": "Recebido de Vagner Lindomar de Oliveira Pago por: O paciente",
+        "codigo_origem": "6829",
+        "parcela": "35/48",
+        "origem": "Recebido de Vagner Lindomar de Oliveira (6829) (Parcela 35/48) Pago por: O paciente",
+        "valor": 98.0,
+        "valor_com_descontos": 98.0,
+        "credito_antes": 0.0,
+        "valor_descontado": 0.0,
+        "credito_depois": 0.0,
+        "utilizado_depois": 0.0,
+        "pendente": 98.0,
+        "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Vagner Lindomar de Oliveira (6829) (Parcela 35/48) Pago por: O paciente\t98,00 C\t98,00 C\t1\t\t\t2.738,00\t2.722,36",
+        "coletado_em": "2026-12-02T09:32:50.706295"
+      },
+      {
+        "unidade": "Soledade",
+        "data": "01/12/2026",
+        "competencia": "2026-12",
+        "metodo_pagamento": "Pix Doutores",
+        "responsavel_fiscal_lido": "Gabrielle Marchezann",
+        "doutor_id": null,
+        "doutor_final": "Gabrielle Marchezann",
+        "doutor_encontrado": false,
+        "paciente": "Recebido de Alexia da Silva Falkembach Pago por: O paciente",
+        "codigo_origem": "10471",
+        "parcela": "29/48",
+        "origem": "Recebido de Alexia da Silva Falkembach (10471) (Parcela 29/48) Pago por: O paciente",
+        "valor": 99.0,
+        "valor_com_descontos": 99.0,
+        "credito_antes": 0.0,
+        "valor_descontado": 0.0,
+        "credito_depois": 0.0,
+        "utilizado_depois": 0.0,
+        "pendente": 99.0,
+        "linha_original": "01/12/2026\tPix Doutores\nGabrielle Marchezann\tRecebido de Alexia da Silva Falkembach (10471) (Parcela 29/48) Pago por: O paciente\t99,00 C\t99,00 C\t1\t\t\t3.196,00\t3.175,34",
+        "coletado_em": "2026-12-02T09:32:50.739638"
       }
     ]
   },
@@ -323239,13 +323607,13 @@
         "unidade": "Garibaldi",
         "competencia": "2026-12",
         "erro": "Menu Finanças não encontrado.",
-        "coletado_em": "2026-12-01T17:39:02.261169"
+        "coletado_em": "2026-12-02T09:32:53.284390"
       },
       {
         "unidade": "Ssdocai",
         "competencia": "2026-12",
         "erro": "Timeout ao acessar sistema",
-        "coletado_em": "2026-12-01T17:40:44.949576"
+        "coletado_em": "2026-12-02T09:34:37.379335"
       }
     ]
   },
@@ -328975,9 +329343,9 @@
         "doutor_id": "14",
         "doutor": "Everlize Cipriani",
         "credito_inicial": 2000.0,
-        "utilizado": 99.0,
-        "credito_disponivel": 1901.0,
-        "credito_final": 1901.0,
+        "utilizado": 204.0,
+        "credito_disponivel": 1796.0,
+        "credito_final": 1796.0,
         "pix_key": "",
         "updated_by_email": null,
         "updated_by_nome": null
@@ -332670,10 +333038,10 @@
     },
     "2026-12": {
       "competencia": "2026-12",
-      "quantidade_total": 10,
-      "valor_total": 1271.0,
-      "valor_total_descontado": 459.0,
-      "valor_total_pendente": 812.0,
+      "quantidade_total": 18,
+      "valor_total": 2145.0,
+      "valor_total_descontado": 564.0,
+      "valor_total_pendente": 1581.0,
       "por_unidade": [
         {
           "unidade": "Caxias",
@@ -332684,25 +333052,25 @@
         },
         {
           "unidade": "Farroupilha",
-          "quantidade": 1,
-          "valor": 99.0,
-          "descontado": 99.0,
+          "quantidade": 2,
+          "valor": 204.0,
+          "descontado": 204.0,
           "pendente": 0.0
         },
         {
           "unidade": "Soledade",
-          "quantidade": 6,
-          "valor": 812.0,
+          "quantidade": 13,
+          "valor": 1581.0,
           "descontado": 0.0,
-          "pendente": 812.0
+          "pendente": 1581.0
         }
       ],
       "por_doutor": [
         {
           "doutor": "Everlize Cipriani",
-          "quantidade": 1,
-          "valor": 99.0,
-          "descontado": 99.0,
+          "quantidade": 2,
+          "valor": 204.0,
+          "descontado": 204.0,
           "pendente": 0.0
         },
         {
@@ -332713,11 +333081,18 @@
           "pendente": 0.0
         },
         {
-          "doutor": "Luisa Moraes Lucas",
-          "quantidade": 6,
-          "valor": 812.0,
+          "doutor": "Gabrielle Marchezann",
+          "quantidade": 5,
+          "valor": 501.0,
           "descontado": 0.0,
-          "pendente": 812.0
+          "pendente": 501.0
+        },
+        {
+          "doutor": "Luisa Moraes Lucas",
+          "quantidade": 8,
+          "valor": 1080.0,
+          "descontado": 0.0,
+          "pendente": 1080.0
         }
       ]
     }
