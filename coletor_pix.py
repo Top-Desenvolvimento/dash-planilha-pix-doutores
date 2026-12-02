@@ -574,6 +574,16 @@ def main() -> None:
 
         browser.close()
 
+    # Proteção: se NENHUMA unidade funcionou (ex.: senha errada nos Secrets), não grava nada,
+    # para não apagar os PIX já coletados no mês. O robô termina com erro e os dados ficam como estavam.
+    unidades_com_erro = {e["unidade"] for c in competencias for e in erros_por_competencia[c]}
+    unidades_ok = [s["unidade"] for s in SISTEMAS if s["unidade"] not in unidades_com_erro]
+    if not unidades_ok:
+        print("[ERRO] Nenhuma unidade foi coletada (todas falharam). Confira o login nos Secrets CLINICA_USUARIO e CLINICA_SENHA.")
+        print("[ERRO] Nada foi gravado: os dados anteriores foram mantidos.")
+        raise SystemExit(1)
+    print(f"[INFO] Unidades coletadas: {len(unidades_ok)} de {len(SISTEMAS)}.")
+
     registros_existentes = normalizar_lista(carregar_json(ARQUIVO_PIX, []))
     erros_existentes = normalizar_lista(carregar_json(ARQUIVO_ERROS, []))
     saldos_existentes = normalizar_dict(carregar_json(ARQUIVO_SALDOS, {}))
