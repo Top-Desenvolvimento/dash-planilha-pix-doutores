@@ -1,62 +1,54 @@
-from __future__ import annotations
+name: Recarregar histórico PIX 2026
 
-import os
-import subprocess
-from datetime import date
+on:
+  workflow_dispatch:
 
+permissions:
+  contents: write
 
-ANO = 2026
+concurrency:
+  group: atualizar-dashboard-pix-doutores
+  cancel-in-progress: false
 
+jobs:
+  recarregar:
+    runs-on: ubuntu-latest
 
-def rodar(comando: list[str], env_extra: dict[str, str] | None = None) -> None:
-    env = os.environ.copy()
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-    if env_extra:
-        env.update(env_extra)
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-    print(f"[RUN] {' '.join(comando)}")
-    subprocess.run(comando, check=True, env=env)
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt cryptography
+          python -m playwright install --with-deps chromium
 
+      - name: Abrir o cofre dos dados
+        env:
+          PIX_FRASE: ${{ secrets.PIX_FRASE }}
+        run: python cofre.py abrir
 
-def meses_anteriores_ao_atual() -> list[str]:
-    hoje = date.today()
+      - name: Recarregar histórico de 2026
+        env:
+          CLINICA_USUARIO: ${{ secrets.CLINICA_USUARIO }}
+          CLINICA_SENHA: ${{ secrets.CLINICA_SENHA }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: python recarregar_historico_2026.py
 
-    if hoje.year == ANO:
-        mes_final = hoje.month - 1
-    else:
-        mes_final = 12
-
-    if mes_final < 1:
-        return []
-
-    return [f"{ANO}-{mes:02d}" for mes in range(1, mes_final + 1)]
-
-
-def main() -> None:
-    meses = meses_anteriores_ao_atual()
-
-    if not meses:
-        print("[INFO] Nenhum mês anterior para recarregar.")
-        return
-
-    print(f"[INFO] Meses anteriores que serão recarregados: {', '.join(meses)}")
-
-    for competencia in meses:
-        print(f"\n[INFO] Recarregando competência: {competencia}")
-        rodar(
-            ["python", "coletor_pix.py"],
-            {
-                "COMPETENCIA": competencia,
-                "MODO_COLETA": "rapido",
-            },
-        )
-
-    print("\n[INFO] Regenerando dashboard")
-    rodar(["python", "generate_data.py"])
-    rodar(["python", "generate_dashboard.py"])
-
-    print("[OK] Histórico de meses anteriores recarregado com sucesso.")
-
-
-if __name__ == "__main__":
-    main()
+      - name: Fechar o cofre (grava os dados cifrados)
+        env:
+          PIX_FRASE: ${{ secrets.PIX_FRASE }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python cofre.py fechar
