@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# Dados ficam só no ramo "cofre" (cifrados). Nunca subir a pasta data em texto aberto.
+data/
+_cofre_tmp/
