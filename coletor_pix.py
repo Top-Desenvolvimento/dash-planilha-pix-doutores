@@ -20,8 +20,25 @@ from regras_doutores import (
 
 # Login do sistema da clínica: vem dos Secrets do GitHub (Settings > Secrets and variables > Actions),
 # nunca escrito aqui no código, porque o repositório é público.
-USUARIO = os.getenv("CLINICA_USUARIO", "").strip()
-SENHA = os.getenv("CLINICA_SENHA", "").strip()
+def _limpar_secret(valor: str) -> tuple[str, bool]:
+    """Tira espaços, quebras de linha e aspas em volta (ex.: quem cadastrou "LOGIN" com as aspas do código antigo)."""
+    v = (valor or "").replace("\r", "").replace("\n", "").strip()
+    tinha_aspas = False
+    while len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'“”‘’":
+        v = v[1:-1].strip()
+        tinha_aspas = True
+    for a in "“”‘’":
+        if v.startswith(a) or v.endswith(a):
+            v = v.strip(a).strip()
+            tinha_aspas = True
+    return v, tinha_aspas
+
+
+USUARIO, _aspas_u = _limpar_secret(os.getenv("CLINICA_USUARIO", ""))
+SENHA, _aspas_s = _limpar_secret(os.getenv("CLINICA_SENHA", ""))
+print(f"[INFO] Login lido dos Secrets: usuário com {len(USUARIO)} caractere(s)"
+      + ("; aspas removidas do usuário" if _aspas_u else "")
+      + ("; aspas removidas da senha" if _aspas_s else "") + ".")
 if not USUARIO or not SENHA:
     raise SystemExit("[ERRO] Faltam os Secrets CLINICA_USUARIO e CLINICA_SENHA no GitHub (Settings > Secrets and variables > Actions).")
 ANO_REFERENCIA = 2026
