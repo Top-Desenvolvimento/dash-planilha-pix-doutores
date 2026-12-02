@@ -196,13 +196,21 @@ def fazer_login(page, url: str) -> None:
     page.wait_for_load_state("networkidle", timeout=45000)
     page.wait_for_timeout(800)
 
+    # Se o campo de senha continua na tela, o sistema recusou o login.
+    try:
+        senha_visivel = page.locator('input[type="password"]').first.is_visible()
+    except Exception:
+        senha_visivel = False
+    if senha_visivel:
+        raise RuntimeError("Login recusado: o sistema não aceitou o usuário/senha dos Secrets.")
+
 
 def abrir_demonstrativo(page) -> None:
     clicou_financas = clicar_primeiro_existente(page, [
         'text="FINANÇAS"', 'text="Finanças"', 'a:has-text("FINANÇAS")', 'a:has-text("Finanças")'
     ])
     if not clicou_financas:
-        raise RuntimeError("Menu Finanças não encontrado.")
+        raise RuntimeError("Menu Finanças não encontrado (o login entrou, mas o usuário pode estar sem permissão no Financeiro).")
 
     page.wait_for_timeout(600)
 
