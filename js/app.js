@@ -469,8 +469,8 @@ function renderCards(registros) {
   alvo.innerHTML = `
     <div class="stat-card"><div class="stat-title">Lançamentos</div><div class="stat-value">${totalLancamentos}</div></div>
     <div class="stat-card"><div class="stat-title">Valor total</div><div class="stat-value">${formatarMoeda(totalValor)}</div></div>
-    <div class="stat-card"><div class="stat-title">Descontado</div><div class="stat-value">${formatarMoeda(totalDescontado)}</div></div>
-    <div class="stat-card"><div class="stat-title">Pendente</div><div class="stat-value">${formatarMoeda(totalPendente)}</div></div>
+    <div class="stat-card ok"><div class="stat-title">Descontado do crédito</div><div class="stat-value">${formatarMoeda(totalDescontado)}</div></div>
+    <div class="stat-card ${totalPendente > 0 ? "warn" : ""}"><div class="stat-title">Pendente</div><div class="stat-value">${formatarMoeda(totalPendente)}</div></div>
     <div class="stat-card"><div class="stat-title">Cidades</div><div class="stat-value">${totalCidades}</div></div>
   `;
 }
@@ -486,13 +486,13 @@ function renderTabelaPixMes(registros) {
     .slice().sort((a, b) => String(b.data || "").localeCompare(String(a.data || "")))
     .map(item => `
       <tr>
-        <td>${escapeHtml(item.data)}</td>
-        <td>${escapeHtml(item.unidade)}</td>
-        <td>${escapeHtml(item.doutor_final || "Sem responsável fiscal")}</td>
+        <td class="num">${escapeHtml(item.data)}</td>
+        <td><span class="chip">${escapeHtml(item.unidade)}</span></td>
+        <td>${item.doutor_final ? escapeHtml(item.doutor_final) : '<span class="muted">Sem responsável fiscal</span>'}</td>
         <td>${escapeHtml(item.paciente)}</td>
-        <td>${formatarMoeda(item.valor)}</td>
-        <td>${formatarMoeda(item.valor_descontado)}</td>
-        <td class="${toNumber(item.pendente, 0) > 0 ? "text-warning" : "text-success"}">${formatarMoeda(item.pendente)}</td>
+        <td class="num">${formatarMoeda(item.valor)}</td>
+        <td class="num">${formatarMoeda(item.valor_descontado)}</td>
+        <td class="num"><span class="valor-pend ${toNumber(item.pendente, 0) > 0 ? "warn" : "ok"}">${formatarMoeda(item.pendente)}</span></td>
       </tr>
     `).join("");
 }
@@ -500,6 +500,8 @@ function renderTabelaPixMes(registros) {
 // ─── PAINEL DE QUADRANTES ───
 let cidadesAtuaisCache = {};
 let cidadesAtuaisCompetencia = "";
+
+let grupoStatusAtual = "";
 
 function garantirPainelStatusInicio() {
   const dashboardView = byId("dashboardView");
@@ -509,40 +511,28 @@ function garantirPainelStatusInicio() {
 
   painel = document.createElement("section");
   painel.id = "painelStatusDoutores";
-  painel.className = "status-dashboard-grid";
+  painel.className = "panel";
   painel.innerHTML = `
     <datalist id="listaCidadesAtuais"></datalist>
-
-    <div class="status-group" id="grupoBloqueadosCards">
-      <div class="status-group-header">
-        <h2>🔴 Doutores Bloqueados</h2>
-        <span>Utilização ≥ 100%</span>
+    <div class="panel-head panel-head-row">
+      <div>
+        <h3>Crédito dos doutores</h3>
+        <p>Quanto cada doutor já usou do crédito no mês</p>
       </div>
-      <div class="doctor-card-grid" id="cardsBloqueados"></div>
+      <div class="seg" id="abasStatus" role="tablist"></div>
     </div>
-
-    <div class="status-group" id="grupoAtencaoCards">
-      <div class="status-group-header">
-        <h2>🟡 Doutores em Atenção</h2>
-        <span>Utilização entre 50% e 99%</span>
-      </div>
-      <div class="doctor-card-grid" id="cardsAtencao"></div>
-    </div>
-
-    <div class="status-group" id="grupoControladosCards">
-      <div class="status-group-header">
-        <h2>🟢 Doutores Controlados</h2>
-        <span>Utilização abaixo de 50%</span>
-      </div>
-      <div class="doctor-card-grid" id="cardsControlados"></div>
-    </div>
+    <div class="doctor-card-grid" id="cardsStatus"></div>
   `;
+  painel.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-grupo]");
+    if (!b) return;
+    grupoStatusAtual = b.dataset.grupo;
+    renderizarCardsStatusInicio(getSaldosFiltrados());
+  });
 
-  // Inserir ANTES do #secaoPixMes
   const secaoPixMes = byId("secaoPixMes");
   if (secaoPixMes) dashboardView.insertBefore(painel, secaoPixMes);
   else dashboardView.appendChild(painel);
-
   return painel;
 }
 
@@ -604,49 +594,46 @@ function montarCardDoutorStatus(item) {
   const chave = normalizarNome(item.doutor);
   const cidadeAtual = cidadesAtuaisCache[chave] || "";
   const pixKey = obterPixKeyDoDoutor(item.doutor);
+  const largura = Math.max(0, Math.min(100, item.percentual));
+  const semCredito = item.creditoInicial <= 0;
 
   return `
-    <div class="doctor-status-card ${tipo}">
+    <article class="doctor-status-card ${tipo}">
       <div class="doctor-card-top">
         <div class="doctor-card-name">${escapeHtml(item.doutor)}</div>
-        <div class="doctor-card-status ${tipo}">${item.status.texto}</div>
+        <span class="doctor-card-status ${tipo}">${item.status.texto}</span>
+      </div>
+
+      <div class="uso">
+        <div class="uso-linha">
+          <span>${semCredito ? "Sem crédito no mês" : `${item.percentual.toFixed(0)}% utilizado`}</span>
+          <span class="uso-valor">${formatarMoeda(item.utilizado)} de ${formatarMoeda(item.creditoInicial)}</span>
+        </div>
+        <div class="uso-barra"><i style="width:${largura}%"></i></div>
       </div>
 
       <div class="doctor-card-values">
-        <div class="doctor-card-metric">
-          <small>Crédito inicial</small>
-          <strong>${formatarMoeda(item.creditoInicial)}</strong>
-        </div>
-        <div class="doctor-card-metric">
-          <small>Utilizado</small>
-          <strong>${formatarMoeda(item.utilizado)}</strong>
-        </div>
         <div class="doctor-card-metric">
           <small>Saldo</small>
           <strong class="${saldoClasse}">${formatarMoeda(item.creditoDisponivel)}</strong>
         </div>
         <div class="doctor-card-metric">
-          <small>% utilizado</small>
-          <strong>${item.percentual.toFixed(1)}%</strong>
+          <small>Chave PIX</small>
+          <strong class="pix" title="${escapeHtml(pixKey)}">${pixKey ? escapeHtml(pixKey) : "Não informada"}</strong>
         </div>
       </div>
 
-      <div class="doctor-card-pix">
-        <small>Chave PIX</small>
-        <strong>${pixKey ? escapeHtml(pixKey) : "Não informada"}</strong>
-      </div>
-
-      <div class="doctor-city-box">
-        <label>Cidade atual usando a chave PIX</label>
+      <label class="doctor-city-box">
+        <span>Cidade usando a chave PIX</span>
         <input
           class="doctor-city-input"
           list="listaCidadesAtuais"
           value="${escapeHtml(cidadeAtual)}"
-          placeholder="Digite ou selecione a cidade"
+          placeholder="Digite ou escolha a cidade"
           onchange="salvarCidadeAtualDoutor('${escapeHtml(item.doutor)}', this.value)"
         />
-      </div>
-    </div>
+      </label>
+    </article>
   `;
 }
 
@@ -655,22 +642,39 @@ function renderizarCardsStatusInicio(saldos) {
   preencherListaCidadesAtuais();
 
   const todos = montarResumoDoutores(saldos);
-  const bloqueados  = todos.filter(item => item.percentual >= 100);
-  const atencao     = todos.filter(item => item.percentual >= 50 && item.percentual < 100);
-  const controlados = todos.filter(item => item.percentual < 50);
+  const grupos = {
+    bloqueado:  { nome: "Bloqueados",  dica: "100% ou mais",  itens: todos.filter(i => i.percentual >= 100) },
+    atencao:    { nome: "Em atenção",  dica: "de 50% a 99%",  itens: todos.filter(i => i.percentual >= 50 && i.percentual < 100) },
+    controlado: { nome: "Controlados", dica: "abaixo de 50%", itens: todos.filter(i => i.percentual < 50) },
+  };
+  const compAtual = getCompetenciaAtual();
+  if (renderizarCardsStatusInicio.ultimaComp !== compAtual) { grupoStatusAtual = ""; renderizarCardsStatusInicio.ultimaComp = compAtual; }
+  if (!grupos[grupoStatusAtual]) {
+    grupoStatusAtual = grupos.bloqueado.itens.length ? "bloqueado" : grupos.atencao.itens.length ? "atencao" : "controlado";
+  }
 
-  const elBloqueados  = byId("cardsBloqueados");
-  const elAtencao     = byId("cardsAtencao");
-  const elControlados = byId("cardsControlados");
+  const abas = byId("abasStatus");
+  if (abas) {
+    abas.innerHTML = Object.entries(grupos).map(([k, g]) => `
+      <button type="button" class="seg-btn ${k}${k === grupoStatusAtual ? " ativo" : ""}" data-grupo="${k}" title="${g.dica}" aria-pressed="${k === grupoStatusAtual}">
+        <span class="seg-dot"></span>${g.nome}<b>${g.itens.length}</b>
+      </button>`).join("");
+  }
 
-  if (elBloqueados)  elBloqueados.innerHTML  = bloqueados.length  ? bloqueados.map(montarCardDoutorStatus).join("")  : `<div class="empty-status-card">Sem doutores bloqueados.</div>`;
-  if (elAtencao)     elAtencao.innerHTML     = atencao.length     ? atencao.map(montarCardDoutorStatus).join("")     : `<div class="empty-status-card">Sem doutores em atenção.</div>`;
-  if (elControlados) elControlados.innerHTML = controlados.length ? controlados.map(montarCardDoutorStatus).join("") : `<div class="empty-status-card">Sem doutores controlados.</div>`;
+  const alvo = byId("cardsStatus");
+  const g = grupos[grupoStatusAtual];
+  if (alvo) {
+    const ordenados = g.itens.slice().sort((a, b) => b.percentual - a.percentual || a.doutor.localeCompare(b.doutor, "pt-BR"));
+    alvo.innerHTML = ordenados.length
+      ? ordenados.map(montarCardDoutorStatus).join("")
+      : `<div class="empty-status-card">Nenhum doutor ${g.nome.toLowerCase()} neste mês.</div>`;
+  }
 }
 
 async function atualizarPainelInicioBonito() {
   if (!dashboardData) return;
   const competencia = getCompetenciaAtual();
+  if (byId("badgeCompetencia")) byId("badgeCompetencia").textContent = formatarCompetenciaLabel(competencia);
   await carregarCidadesAtuais(competencia);
   renderCards(getRegistrosFiltrados());
   renderizarCardsStatusInicio(getSaldosFiltrados());
@@ -704,10 +708,50 @@ function exportarCSV() {
   URL.revokeObjectURL(url);
 }
 
+// ─── DADOS PROTEGIDOS ───
+// Os dados ficam cifrados no GitHub (ramo "cofre"). A chave só é entregue pelo porteiro (Cloudflare)
+// para quem está logado E na internet de uma clínica liberada (ou é da gerência).
+const PORTEIRO_URL = "https://pix-porteiro.topesteticabucal-gerencia2.workers.dev";
+const COFRE_URL = "https://raw.githubusercontent.com/Top-Desenvolvimento/dash-planilha-pix-doutores/cofre/dashboard.json.gz.enc";
+
+async function tokenSessao() {
+  const client = validarSupabasePronto();
+  const { data } = await client.auth.getSession();
+  const token = data?.session?.access_token;
+  if (!token) throw new Error("Sessão expirada. Entre novamente.");
+  return token;
+}
+window.tokenSessaoPix = tokenSessao;
+window.PORTEIRO_URL = PORTEIRO_URL;
+
+function erroPorteiro(j, status) {
+  const e = new Error(
+    j?.erro === "local" ? "Acesso permitido só na internet das unidades."
+    : j?.erro === "ferias" ? `Painel em férias até ${String(j.fim || "").split("-").reverse().join("/")}.`
+    : j?.erro === "login" ? "Sessão expirada. Entre novamente."
+    : `Não foi possível liberar os dados (${status}).`
+  );
+  e.porteiro = j || {};
+  return e;
+}
+
+async function carregarDadosProtegidos() {
+  const token = await tokenSessao();
+  const r = await fetch(PORTEIRO_URL + "/chave", { method: "POST", headers: { Authorization: "Bearer " + token } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.chave) throw erroPorteiro(j, r.status);
+  const bruta = Uint8Array.from(atob(j.chave), (c) => c.charCodeAt(0));
+  const chave = await crypto.subtle.importKey("raw", bruta, "AES-GCM", false, ["decrypt"]);
+  const resp = await fetch(COFRE_URL + "?v=" + Date.now(), { cache: "no-store" });
+  if (!resp.ok) throw new Error(`Dados não encontrados (${resp.status}).`);
+  const cifrado = new Uint8Array(await resp.arrayBuffer());
+  const gz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: cifrado.slice(0, 12) }, chave, cifrado.slice(12));
+  const texto = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  return JSON.parse(texto);
+}
+
 async function carregarDashboardInterno() {
-  const resposta = await fetch("./data/dashboard_data.json", { cache: "no-store" });
-  if (!resposta.ok) throw new Error(`Arquivo não encontrado: ${resposta.status}`);
-  dashboardData = await resposta.json();
+  dashboardData = await carregarDadosProtegidos();
   if (!dashboardData || typeof dashboardData !== "object") throw new Error("dashboard_data.json inválido.");
 
   if (byId("tituloDashboard")) byId("tituloDashboard").textContent = dashboardData.titulo_dashboard || "PIX Doutores";
@@ -1047,7 +1091,10 @@ async function iniciarAplicacao() {
       console.error("Erro ao carregar dashboard:", errDashboard);
       if (byId("tituloDashboard")) byId("tituloDashboard").textContent = "PIX Doutores";
       if (byId("subtituloDashboard")) byId("subtituloDashboard").textContent = "Erro ao carregar os dados da dashboard.";
-      if (byId("cardsResumo")) byId("cardsResumo").innerHTML = `<div class="stat-card"><div class="stat-title">Status</div><div class="stat-value">Falha ao carregar data/dashboard_data.json</div></div>`;
+      const p = errDashboard && errDashboard.porteiro;
+      const motivo = p ? errDashboard.message + (p.erro === "local" && p.ip ? ` Internet deste computador: ${p.ip}. Se você está na clínica, peça para a gerência liberar este IP.` : "") : "Falha ao carregar os dados. Tente atualizar a página.";
+      if (byId("subtituloDashboard")) byId("subtituloDashboard").textContent = p ? "Acesso aos dados bloqueado." : "Erro ao carregar os dados da dashboard.";
+      if (byId("cardsResumo")) byId("cardsResumo").innerHTML = `<div class="stat-card" style="grid-column:1/-1"><div class="stat-title">Status</div><div class="stat-value" style="font-size:16px;line-height:1.5">${motivo.replace(/[<>&]/g, "")}</div></div>`;
       if (byId("tabelaPixMes")) byId("tabelaPixMes").innerHTML = `<tr><td colspan="7" class="empty-state">Erro ao carregar dados</td></tr>`;
     }
   } catch (erro) {
