@@ -531,7 +531,7 @@ function leadsPorConsulta(ini,fim){const out=[];for(const m of MESES){if(m>fim.s
 function leadsVindos(mes){const ini=mes+"-01",fim=fimMes(mes),out=[];for(const m of MESES){if(m>=mes)continue;if(isLive(m)&&S.db)assinarMes(m);
   for(const l of ativos(m))if(l.agendamento&&l.agendamento>=ini&&l.agendamento<=fim)out.push(l)}return out}
 const mesCurto=m=>nomeMes(m).split(" ")[0].toLowerCase();
-function vLanc(){const mes=S.mes,f=S.f,modoC=f.modo==="consulta";const cIni=f.cDe||mes+"-01",cFim=f.cAte||fimMes(mes);
+function vLanc(){const mes=S.mes,f=S.f,modoC=false;f.modo="entrada";const cIni=f.cDe||mes+"-01",cFim=f.cAte||fimMes(mes);
   const vindos=modoC?[]:leadsVindos(mes),vindoK=new Set(vindos.map(l=>l.key));
   const todos=modoC?leadsPorConsulta(cIni,cFim):leadsDo(mes).concat(vindos),ls=todos.filter(l=>!riscoDe(l)),dups=dupsDe(ls),live=isLive(mes),w=podeEscrever()&&live;
   const nRisc=todos.length-ls.length;
@@ -553,8 +553,8 @@ function vLanc(){const mes=S.mes,f=S.f,modoC=f.modo==="consulta";const cIni=f.cD
   vis=vis.slice().sort((a,b)=>(b.data||"").localeCompare(a.data||"")||((b.criado||"").localeCompare(a.criado||"")));
   const resps=[...new Set(ls.map(l=>l.resp).filter(Boolean))];
   h+=`<div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-   <h2 style="margin:0">${modoC?`Consultas de ${f.cDe||f.cAte?esc(fmtData(cIni)+" a "+fmtData(cFim)):nomeMes(mes)} <small>${NUM.format(ls.length)} consultas · leads de qualquer mês de entrada · vale para a meta</small>`:`Leads de ${nomeMes(mes)} <small>${NUM.format(ls.length-vindos.length)} leads${mes===mesAtual?" até hoje":""}${vindos.length?` + ${NUM.format(vindos.length)} reagendado${vindos.length>1?"s":""} de meses anteriores`:""}${nRisc?` · ${NUM.format(nRisc)} transferidos`:""} · pela data de entrada</small>`}</h2>
-   <div class="seg" role="group" aria-label="Ver por"><button data-a="lmodo" data-v="entrada" aria-pressed="${!modoC}">Mês de entrada</button><button data-a="lmodo" data-v="consulta" aria-pressed="${modoC}">Mês da consulta</button></div></div>
+   <h2 style="margin:0">${modoC?`Consultas de ${f.cDe||f.cAte?esc(fmtData(cIni)+" a "+fmtData(cFim)):nomeMes(mes)} <small>${NUM.format(ls.length)} consultas · leads de qualquer mês de entrada · vale para a meta</small>`:`Leads de ${nomeMes(mes)} <small>${NUM.format(ls.length-vindos.length)} leads${mes===mesAtual?" até hoje":""}${vindos.length?` + ${NUM.format(vindos.length)} reagendado${vindos.length>1?"s":""} de meses anteriores`:""}${nRisc?` · ${NUM.format(nRisc)} transferidos`:""}</small>`}</h2>
+   </div>
   ${modoC?`<div class="banner info" style="margin-bottom:10px">Mostrando todas as consultas marcadas para <b>${f.cDe||f.cAte?esc(fmtData(cIni)+" a "+fmtData(cFim)):nomeMes(mes)}</b>, inclusive de leads que entraram em meses anteriores ou foram reagendados para este mês. A meta conta a presença no mês da consulta. Troque o mês no campo <b>Mês</b> acima ou use "Consulta de / até".</div>`:""}
   <div class="filtros">
     <label class="f" for="mes">${modoC?"Mês da consulta":"Mês"}<select id="mes" data-a="mes">${mesOpts(mes)}</select></label>
