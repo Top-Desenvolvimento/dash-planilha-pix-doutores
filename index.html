@@ -171,6 +171,15 @@ table.lista .obsc{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-lin
 .banner.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent;font-weight:600}
 .lista td.pac{max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .tag.reag{background:var(--info-soft);color:var(--info);font-weight:600;white-space:nowrap}
+.lanc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lanc-acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lanc-acoes .mes-sel{margin:0;min-width:170px}.lanc-acoes .mes-sel select{height:38px}
+.btn.lupa{height:38px;gap:6px}.btn.lupa.on{background:var(--info-soft);border-color:var(--info);color:var(--info)}
+.btn.lupa .c{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--info);color:#fff;font-size:11px;font-weight:700}
+.filtros-lupa{margin-bottom:12px}.filtros-lupa .f-busca{flex:1 1 260px}
+.f-rodape{flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px}
+.f-resumo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-2px 0 12px;padding:8px 12px;border-radius:10px;background:var(--info-soft)}
+.f-resumo .small{flex:1;color:var(--info)}
 </style>
 </head>
 <body>
@@ -495,6 +504,7 @@ const mesOpts=v=>MESES.map(k=>`<option value="${k}"${k===v?" selected":""}>${nom
 function vConfMes(ls,mes,ativoF,botao,comValor){const cm=met(ls,mes);
    const it=[["Leads",cm.leads],["Agendados",cm.agend],["Presenças",cm.pres],["Faltas",cm.falt],["Cancelados",cm.canc],["Em contato",cm.emc],["Perdeu interesse",cm.perd],["Aguardando baixa",cm.aguard]];
    let h=`<div class="conf" role="status" aria-live="polite"><span class="conf-t">Conferência ${ativoF?"do filtro":"do mês"}</span>${it.map(([n,v])=>`<span><b>${NUM.format(v)}</b> ${n}</span>`).join("")}<span><b>${pct(cm.comp)}</b> comparecimento</span>${ativoF&&botao?`<button class="btn" data-a="limpaf" style="margin-left:auto">Limpar filtros</button>`:""}</div>`;
+   if(botao)return h;
    const pi=porIntegrante(ls);const nomes=Object.keys(pi.g).filter(n=>EQUIPE.includes(n)||pi.g[n].ag);
    // Juliana: no mês inteiro, conta igual à meta dela (consultas no mês, inclusive leads de meses anteriores, sem repetidos)
    const jm=ativoF?null:presMidiaMes(mes);
@@ -531,13 +541,17 @@ function leadsPorConsulta(ini,fim){const out=[];for(const m of MESES){if(m>fim.s
 function leadsVindos(mes){const ini=mes+"-01",fim=fimMes(mes),out=[];for(const m of MESES){if(m>=mes)continue;if(isLive(m)&&S.db)assinarMes(m);
   for(const l of ativos(m))if(l.agendamento&&l.agendamento>=ini&&l.agendamento<=fim)out.push(l)}return out}
 const mesCurto=m=>nomeMes(m).split(" ")[0].toLowerCase();
+const nomeF={busca:"Busca",cidade:"Cidade",canal:"Canal",interesse:"Interesse",st:"Resultado",resp:"Responsável",eDe:"Entrada de",eAte:"Entrada até",cDe:"Consulta de",cAte:"Consulta até"};
+function filtrosAtivos(f){const out=[];for(const k of Object.keys(nomeF))if(f[k])out.push([k,nomeF[k],k==="st"&&f[k]==="__sem"?"Sem resultado":k==="resp"&&f[k]==="__eu"?"Eu":/^[ec](De|Ate)$/.test(k)?fmtData(f[k]):f[k]]);if(f.escopo==="todos")out.unshift(["escopo","Onde","todos os meses"]);return out}
 function vLanc(){const mes=S.mes,f=S.f,modoC=false;f.modo="entrada";const cIni=f.cDe||mes+"-01",cFim=f.cAte||fimMes(mes);
-  const vindos=modoC?[]:leadsVindos(mes),vindoK=new Set(vindos.map(l=>l.key));
-  const todos=modoC?leadsPorConsulta(cIni,cFim):leadsDo(mes).concat(vindos),ls=todos.filter(l=>!riscoDe(l)),dups=dupsDe(ls),live=isLive(mes),w=podeEscrever()&&live;
+  const amplo=f.escopo==="todos"||!!(f.eDe||f.eAte||f.cDe||f.cAte);
+  const vindos=amplo?[]:leadsVindos(mes),vindoK=new Set(vindos.map(l=>l.key));
+  let todos;if(amplo){todos=[];for(const m of MESES){if(isLive(m)&&S.db)assinarMes(m);todos=todos.concat(leadsDo(m))}}else todos=leadsDo(mes).concat(vindos);
+  const ls=todos.filter(l=>!riscoDe(l)),dups=amplo?dupsDe([]):dupsDe(ls),live=isLive(mes),w=podeEscrever()&&live;
   const nRisc=todos.length-ls.length;
   let h=vHojeLanc();
   if(w)h+=novoLeadForm();
-  if(!live&&!modoC)h+=`<div class="banner info">Mês arquivado: dados importados da planilha, somente leitura.</div>`;
+  if(!live&&!amplo)h+=`<div class="banner info">Mês arquivado: dados importados da planilha, somente leitura.</div>`;
   if(live&&S.isOwner&&mes==="2026-11"&&S.migr===false)h+=`<div class="banner warn"><b>${ls.length?"A importação de novembro não terminou.":"Novembro ainda está vazio."}</b> Importe os 304 leads de novembro da planilha antes de a equipe começar. <button class="btn pri" data-a="importar" id="btn-imp">Importar novembro</button><span id="imp-prog"></span></div>`;
   if(live&&!S.db)h+=`<div class="banner bad">Entre na sua conta para lançar e editar leads.</div>`;
   else if(live&&!podeEscrever())h+=`<div class="banner warn">Seu acesso é só de leitura. Peça à administradora para te convidar como Editor.</div>`;
@@ -552,13 +566,14 @@ function vLanc(){const mes=S.mes,f=S.f,modoC=false;f.modo="entrada";const cIni=f
   let vis=base.filter(l=>(!f.sit||(f.sit==="Agendado"?noGrupoAg(l):(l.situacao||"(vazio)")===f.sit))&&(!f.res||(noGrupoAg(l)&&resAg(l)===f.res))&&(!f.pend||alertas(l,dups).length)&&(!f.dup||dups.set.has(l.key)||dups.prim.has(l.key)));
   vis=vis.slice().sort((a,b)=>(b.data||"").localeCompare(a.data||"")||((b.criado||"").localeCompare(a.criado||"")));
   const resps=[...new Set(ls.map(l=>l.resp).filter(Boolean))];
-  h+=`<div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-   <h2 style="margin:0">${modoC?`Consultas de ${f.cDe||f.cAte?esc(fmtData(cIni)+" a "+fmtData(cFim)):nomeMes(mes)} <small>${NUM.format(ls.length)} consultas · leads de qualquer mês de entrada · vale para a meta</small>`:`Leads de ${nomeMes(mes)} <small>${NUM.format(ls.length-vindos.length)} leads${mes===mesAtual?" até hoje":""}${vindos.length?` + ${NUM.format(vindos.length)} reagendado${vindos.length>1?"s":""} de meses anteriores`:""}${nRisc?` · ${NUM.format(nRisc)} transferidos`:""}</small>`}</h2>
-   </div>
-  ${modoC?`<div class="banner info" style="margin-bottom:10px">Mostrando todas as consultas marcadas para <b>${f.cDe||f.cAte?esc(fmtData(cIni)+" a "+fmtData(cFim)):nomeMes(mes)}</b>, inclusive de leads que entraram em meses anteriores ou foram reagendados para este mês. A meta conta a presença no mês da consulta. Troque o mês no campo <b>Mês</b> acima ou use "Consulta de / até".</div>`:""}
-  <div class="filtros">
-    <label class="f" for="mes">${modoC?"Mês da consulta":"Mês"}<select id="mes" data-a="mes">${mesOpts(mes)}</select></label>
-    <label class="f" for="fb">Buscar<input id="fb" data-a="f" data-k="busca" placeholder="paciente, telefone, código, observação" value="${esc(f.busca)}"></label>
+  const fa=filtrosAtivos(f);
+  h+=`<div class="card"><div class="lanc-top">
+   <h2 style="margin:0">${amplo?`Pesquisa <small>${NUM.format(ls.length)} leads de ${f.escopo==="todos"?"todos os meses":"qualquer mês, no período escolhido"}</small>`:`Leads de ${nomeMes(mes)} <small>${NUM.format(ls.length-vindos.length)} leads${mes===mesAtual?" até hoje":""}${vindos.length?` + ${NUM.format(vindos.length)} reagendado${vindos.length>1?"s":""} de meses anteriores`:""}${nRisc?` · ${NUM.format(nRisc)} transferidos`:""}</small>`}</h2>
+   <div class="lanc-acoes"><label class="f mes-sel" for="mes"><select id="mes" data-a="mes" aria-label="Mês">${mesOpts(mes)}</select></label>
+    <button class="btn lupa${f.aberto?" on":""}" data-a="lupa" aria-expanded="${!!f.aberto}"><span aria-hidden="true">🔍</span> Pesquisar e filtrar${fa.length?` <span class="c">${fa.length}</span>`:""}</button></div></div>
+  ${f.aberto?`<div class="filtros filtros-lupa">
+    <label class="f f-busca" for="fb">Buscar<input id="fb" data-a="f" data-k="busca" placeholder="paciente, telefone, código, observação" value="${esc(f.busca)}"></label>
+    <div class="f"><span>Onde procurar</span><div class="seg" role="group" aria-label="Onde procurar"><button data-a="escopo" data-v="mes" aria-pressed="${f.escopo!=="todos"}">${esc(nomeMes(mes))}</button><button data-a="escopo" data-v="todos" aria-pressed="${f.escopo==="todos"}">Todos os meses</button></div></div>
     <div class="f"><span>Cidade</span>${pp("cidade",f.cidade,"f:cidade",true,"Todas")}</div>
     <div class="f"><span>Canal</span>${pp("canal",f.canal,"f:canal",true,"Todos")}</div>
     <div class="f"><span>Interesse</span>${pp("interesse",f.interesse,"f:interesse",true,"Todos")}</div>
@@ -566,7 +581,8 @@ function vLanc(){const mes=S.mes,f=S.f,modoC=false;f.modo="entrada";const cIni=f
     <div class="f"><span>Responsável</span>${pp("agPor",f.resp,"f:resp",true,"Todos")}</div>
     <div class="f"><span>Entrada (de / até)</span><div class="par"><input type="date" id="fed" aria-label="Entrada de" data-a="f" data-k="eDe" value="${esc(f.eDe)}"><input type="date" id="fea" aria-label="Entrada até" data-a="f" data-k="eAte" value="${esc(f.eAte)}"></div></div>
     <div class="f"><span>Consulta (de / até)</span><div class="par"><input type="date" id="fcd" aria-label="Consulta de" data-a="f" data-k="cDe" value="${esc(f.cDe)}"><input type="date" id="fca2" aria-label="Consulta até" data-a="f" data-k="cAte" value="${esc(f.cAte)}"></div></div>
-  </div>
+    <div class="f-rodape"><span class="small muted">Com datas de entrada ou de consulta, a pesquisa procura em todos os meses.</span><span style="flex:1"></span>${fa.length?`<button class="btn" data-a="limpaf">Limpar filtros</button>`:""}<button class="btn" data-a="lupa">Fechar</button></div>
+  </div>`:fa.length?`<div class="f-resumo"><span class="small"><b>Filtros:</b> ${fa.map(([k,n,v])=>`${esc(n)}: <b>${esc(v)}</b>`).join(" · ")}</span><button class="btn" data-a="lupa">Editar</button><button class="btn" data-a="limpaf">Limpar</button></div>`:""}
   ${dups.set.size?`<div class="banner bad" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><b>${NUM.format(dups.prim.size)} paciente${dups.prim.size>1?"s":""} lançado${dups.prim.size>1?"s":""} em duplicidade</b> neste mês (mesmo telefone ou COD). Em <b>vermelho</b>, o 1º lançamento; em <b>amarelo</b>, o lançamento repetido: verifiquem quem agendou por engano e peçam a exclusão.</span><button class="btn" data-a="dupf">${f.dup?"Mostrar todos":"Ver só as duplicidades"}</button></div>`:""}
   <div class="chips" style="margin-bottom:12px">
     <button class="chip" data-a="sit" data-v="" aria-pressed="${!f.sit&&!f.pend&&!f.risc}">Todos <span class="c">${NUM.format(f.risc?ls.length:base.length)}</span></button>
@@ -579,12 +595,12 @@ function vLanc(){const mes=S.mes,f=S.f,modoC=false;f.modo="entrada";const cIni=f
     h+=`<div class="chips subchips" style="margin:-4px 0 12px 14px;padding-left:12px;border-left:2px solid var(--info)"><span class="small muted" style="align-self:center;font-weight:600">Resultado da consulta:</span>
      <button class="chip" data-a="res" data-v="" aria-pressed="${!f.res}">Todos os agendados <span class="c">${NUM.format(ag.length)}</span></button>
      ${[["Presença","Presença"],["Faltoso","Faltoso"],["Cancelado","Cancelado"],["__aguard","Agendado sem status"]].map(([v,n])=>`<button class="chip" data-a="res" data-v="${v}" aria-pressed="${f.res===v}">${v==="__aguard"?esc(n):`<span class="pill ${sitClass(v)}" style="padding:0 6px">${esc(n)}</span>`}<span class="c">${NUM.format(rc[v]||0)}</span></button>`).join("")}</div>`}
-  {const ativoF=f.res||f.cidade||f.canal||f.interesse||f.resp||f.busca||f.st||f.eDe||f.eAte||f.cDe||f.cAte||f.sit||f.pend||f.risc||f.dup;h+=vConfMes(vis,mes,ativoF,true)}
+  {const ativoF=amplo||f.res||f.cidade||f.canal||f.interesse||f.resp||f.busca||f.st||f.eDe||f.eAte||f.cDe||f.cAte||f.sit||f.pend||f.risc||f.dup;h+=vConfMes(vis,mes,ativoF,true)}
   if(!vis.length)h+=`<div class="empty">${live&&!S.liveReady[mes]&&S.db?"Carregando lançamentos…":"Nenhum lead com esses filtros."}</div>`;
   else{h+=`<div class="tablewrap"><table class="lista"><thead><tr><th></th><th>Canal</th><th>Data</th><th>Paciente</th><th>Contato</th><th>Cidade</th><th>Interesse</th><th>Situação</th><th>Consulta</th><th>COD / Observação</th><th>Status</th><th>Responsável</th></tr></thead><tbody>`;
     for(const l of vis.slice(0,f.lim)){const rk=riscoDe(l);const a=rk?[]:alertas(l,dups);const so=solicDe(l.key);
       const edL=l.live&&!rk&&podeEscrever();const dp=!rk&&dups.set.has(l.key)?dups.orig[l.key]:null;const d1=!rk&&!dp&&dups.prim.has(l.key);
-      h+=`<tr class="click${rk?" risc":""}${d1?" dup":""}${dp?" dup2":""}${vindoK.has(l.key)?" vindo":""}" tabindex="0" data-a="abrir" data-k="${esc(l.key)}"><td title="${esc(a.map(x=>x[1]).join(" · "))}">${vindoK.has(l.key)?`<span class="tag reag" title="Lead que entrou em ${esc(nomeMes(l.mes))} com consulta neste mês: conta na meta de ${esc(nomeMes(mes))}">de ${esc(mesCurto(l.mes))}</span> `:""}${d1?`<span class="tag dupt" title="DUPLICADO: primeiro lançamento deste telefone/COD no mês">dupl. 1º</span> `:""}${dp?`<span class="tag dupt2" title="Mesmo telefone ou COD do lead de ${esc(fmtData(dp.data))}${dp.agPor||agendadorNome(dp)?" (agendado por "+esc(agendadorNome(dp))+")":""}">dupl. verificar</span> `:""}${a.filter(x=>x[0]!=="a-dup").map(x=>`<span class="alert ${x[0]}"></span>`).join("")}${rk?`<span class="tag">→ ${esc(nomeMes(rk.para).slice(0,3))}</span>`:""}${so?`<span class="tag bad" title="Exclusão solicitada">excl.?</span>`:""}${l.anteriores&&l.anteriores.length?`<span class="tag info" title="Lead que já veio em outro mês">retorno</span>`:""}</td>
+      h+=`<tr class="click${rk?" risc":""}${d1?" dup":""}${dp?" dup2":""}${vindoK.has(l.key)?" vindo":""}" tabindex="0" data-a="abrir" data-k="${esc(l.key)}"><td title="${esc(a.map(x=>x[1]).join(" · "))}">${vindoK.has(l.key)?`<span class="tag reag" title="Lead que entrou em ${esc(nomeMes(l.mes))} com consulta neste mês: conta na meta de ${esc(nomeMes(mes))}">de ${esc(mesCurto(l.mes))}</span> `:amplo?`<span class="tag reag" title="Lead de ${esc(nomeMes(l.mes))}">${esc(mesCurto(l.mes))}</span> `:""}${d1?`<span class="tag dupt" title="DUPLICADO: primeiro lançamento deste telefone/COD no mês">dupl. 1º</span> `:""}${dp?`<span class="tag dupt2" title="Mesmo telefone ou COD do lead de ${esc(fmtData(dp.data))}${dp.agPor||agendadorNome(dp)?" (agendado por "+esc(agendadorNome(dp))+")":""}">dupl. verificar</span> `:""}${a.filter(x=>x[0]!=="a-dup").map(x=>`<span class="alert ${x[0]}"></span>`).join("")}${rk?`<span class="tag">→ ${esc(nomeMes(rk.para).slice(0,3))}</span>`:""}${so?`<span class="tag bad" title="Exclusão solicitada">excl.?</span>`:""}${l.anteriores&&l.anteriores.length?`<span class="tag info" title="Lead que já veio em outro mês">retorno</span>`:""}</td>
       <td>${pp("canal",l.canal,l.key,edL)}</td><td class="n">${esc(fmtData(l.data).slice(0,5))}</td><td class="pac" title="${esc(l.paciente)}">${l.paciente?esc(l.paciente):'<span class="muted">–</span>'}</td><td class="num">${esc(l.contato)}</td><td>${pp("cidade",l.cidade,l.key,edL)}</td><td>${pp("interesse",l.interesse,l.key,edL)}</td>
       <td>${pp("situacao",l.situacao,l.key,edL)}</td><td class="n">${esc(fmtData(l.agendamento).slice(0,5))}</td><td class="small obs" title="${esc([l.cod,l.obs].filter(Boolean).join(" · "))}"><div class="obsc">${esc([l.cod,l.obs].filter(Boolean).join(" · "))}</div></td>
       <td>${noGrupoAg(l)||l.status||!edL?pp("status",l.status,l.key,edL&&noGrupoAg(l),"sem status"):""}</td>
@@ -1593,7 +1609,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");
   else if(a==="irpend"){S.mes=mesAtual;Object.assign(S.f,{res:"",sit:"",pend:true,risc:false})}
   else if(a==="exp"){const b=t;b.disabled=true;const old=b.textContent;b.textContent="Gerando…";exportar(t.dataset.v,S.mes).finally(()=>{b.disabled=false;b.textContent=old})}
   else if(a==="backup"){baixarBackup()}
-  else if(a==="limpaf"){Object.assign(S.f,{res:"",sit:"",cidade:"",canal:"",interesse:"",resp:"",busca:"",pend:false,risc:false,dup:false,st:"",eDe:"",eAte:"",cDe:"",cAte:"",lim:150});render()}
+  else if(a==="limpaf"){Object.assign(S.f,{res:"",sit:"",cidade:"",canal:"",interesse:"",resp:"",busca:"",pend:false,risc:false,dup:false,st:"",eDe:"",eAte:"",cDe:"",cAte:"",escopo:"mes",lim:150});render()}
+  else if(a==="lupa"){S.f.aberto=!S.f.aberto;render();if(S.f.aberto)setTimeout(()=>{const e=document.getElementById("fb");if(e)e.focus()},30)}
+  else if(a==="escopo"){S.f.escopo=t.dataset.v;S.f.lim=150;render()}
   else if(a==="riscf"){S.f.risc=!S.f.risc;S.f.sit="";S.f.pend=false;render()}
   else if(a==="verlead"){S.sel={key:t.dataset.k};renderDrawer()}
   else if(a==="aprovexc"){if(t.dataset.ok){decidirExc(t.dataset.k,true)}else{t.dataset.ok="1";t.textContent="Confirmar exclusão"}}
